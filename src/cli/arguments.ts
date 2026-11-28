@@ -1,3 +1,5 @@
+import { project } from "../project";
+
 export class CommandError extends Error {
   constructor(
     message: string,
@@ -110,7 +112,7 @@ export function parseCell(text: string, size: number): number {
   return r * size + c;
 }
 
-export const usage = `Active Inference Institute — Battleship v0.5.0
+export const usage = `Active Inference Institute — Battleship v${project.version}
 
 Usage:
   battleship analyze REPLAY [--actor player|opponent] [--cell A1|INDEX]

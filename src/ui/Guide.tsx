@@ -207,7 +207,7 @@ export function Guide({ model }: { readonly model: CompiledModel }) {
         </p>
       </section>
       <section className="panel prose release-plan">
-        <span className="overline">Active Inference Institute · v0.5.0</span>
+        <span className="overline">Active Inference Institute · v{project.version}</span>
         <h2>Public source and manuscript archive</h2>
         <p>
           Explore source, the GNN specification, and reproducibility instructions at{" "}
@@ -216,9 +216,9 @@ export function Guide({ model }: { readonly model: CompiledModel }) {
           <a href={`https://doi.org/${project.manuscriptDoi}`}>
             Zenodo (DOI {project.manuscriptDoi})
           </a>
-          . Download the reader, dashboard, and core package from the{" "}
-          <a href={project.releaseUrl}>v0.5.0 release</a>. The manuscript DOI identifies the
-          deposited paper and companions; no separate software DOI is assigned.
+          . Download the dashboard and core package from the{" "}
+          <a href={project.releaseUrl}>v{project.version} release</a>. The manuscript DOI identifies
+          the deposited paper and companions; no separate software DOI is assigned.
         </p>
       </section>
     </div>
