@@ -21,12 +21,12 @@
   },
   "source": {
     "specificationSha256": "a425a3f6b0bdc8cb28a165f92c27c6ea329d3e48d2ea3f16136a93fbb447c91c",
-    "upstreamCommit": "75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf",
-    "parserClosureSha256": "07a62d05671946e92455046ac67427a44550f85216ea75c853150065dbf68bcd",
+    "upstreamCommit": "4a7cccce6d4d7cb483f00323ec5cdd79300f3464",
+    "parserClosureSha256": "b8063feaba292671f57c90eb04e9bfc58d99c565617a68294c446bfec7d84f2f",
     "parserFiles": [
       {
         "path": "src/gnn/__init__.py",
-        "sha256": "908848847f2fb938f65b3ea0b17252ab6d2129ad2f0b427bca8761a81083d10d"
+        "sha256": "891937d1bac26e2cbd338970938f718f0d3bf6daa599ecb70a18097217b26bf7"
       },
       {
         "path": "src/gnn/parsers/__init__.py",
@@ -46,11 +46,11 @@
       },
       {
         "path": "src/gnn/parsers/basic.py",
-        "sha256": "78942a0f5d22f4ff16a6787e4d87bb579b136232a62728b15212a7155831d15d"
+        "sha256": "9bbc6f5b6ff52156d520a1b61a3905a89ad5f4ed054858a87b8368c6a541686e"
       },
       {
         "path": "src/gnn/parsers/binary_parser.py",
-        "sha256": "1d4f420db7b6021f69b7ed18c81bb4ad1dc9e93c3c60ab3d7a6558501de373ca"
+        "sha256": "5623678db0111d32be70a41b2d06d2f4d4fca76d272f9e239dad780a521f389d"
       },
       {
         "path": "src/gnn/parsers/binary_serializer.py",
@@ -58,7 +58,7 @@
       },
       {
         "path": "src/gnn/parsers/common.py",
-        "sha256": "ade640beffbf18e6f99dc7b9e3ac5993e5a183652da096ceeb0014b77f3f5527"
+        "sha256": "8c8615526683b18073e77a9337a8b38d236e4ea7457e0fa56ec3a3a476a12d15"
       },
       {
         "path": "src/gnn/parsers/converters.py",
@@ -66,7 +66,7 @@
       },
       {
         "path": "src/gnn/parsers/coq_parser.py",
-        "sha256": "13729eb749d1522ab34f391269c8c83f83a0d3d39ab0b6906c932ebb3876287e"
+        "sha256": "87309dd072344d925806d6923e6ea721eebe53149e2f8b65b083e79959b9347a"
       },
       {
         "path": "src/gnn/parsers/coq_serializer.py",
@@ -78,7 +78,7 @@
       },
       {
         "path": "src/gnn/parsers/functional_parser.py",
-        "sha256": "30d0ad1096928ebef78cc95212dfcdad99ffdd336ed1c83f8184e755ec8fa38c"
+        "sha256": "df9ba218d35fc7c1534246523af397f71edbdb56a5cdf63d1a8fad484b3011cf"
       },
       {
         "path": "src/gnn/parsers/functional_serializer.py",
@@ -86,7 +86,7 @@
       },
       {
         "path": "src/gnn/parsers/grammar_parser.py",
-        "sha256": "32022ee2b47edb87914650cd36707061184717c341434f5835fc846ef887c541"
+        "sha256": "c1c1027386fb55879f190416aaadf3bdbfdeb6c2945d8648295da55803dcbcf8"
       },
       {
         "path": "src/gnn/parsers/grammar_serializer.py",
@@ -94,7 +94,7 @@
       },
       {
         "path": "src/gnn/parsers/isabelle_parser.py",
-        "sha256": "517528f63b7340457e0b6dfd4429f2f9468382dc679bf2f75abe1b219a39101f"
+        "sha256": "0f36b710e5268f9860f657677983a823ef099648bf69233c249e7079a2b700a7"
       },
       {
         "path": "src/gnn/parsers/isabelle_serializer.py",
@@ -102,15 +102,15 @@
       },
       {
         "path": "src/gnn/parsers/json_parser.py",
-        "sha256": "6db10ede764af6ec41249dd4348a70e5042835273a6ee04a5402dbb211eb09ab"
+        "sha256": "9400321219f2e0e8af9c12cc008c075f53e6785fa6891f9c42cf977b7f813159"
       },
       {
         "path": "src/gnn/parsers/json_serializer.py",
-        "sha256": "4c5b95d5d287cdd8edf4630a879540558b51cb83327e015cbbe59e047f689520"
+        "sha256": "7a71f5b0d0184b75fb92bab193fc8b075686980e47f8b93b80c79d53d86b02fe"
       },
       {
         "path": "src/gnn/parsers/lean_parser.py",
-        "sha256": "c14395bb7ae7100a98e6dbace5f77b4e845145faa7a58beaca1f249e961bdb43"
+        "sha256": "b2d866440dd1efc64c45e323238e265a6375dcbcb21a7f103a760b082f89c502"
       },
       {
         "path": "src/gnn/parsers/lean_serializer.py",
@@ -118,19 +118,19 @@
       },
       {
         "path": "src/gnn/parsers/markdown_parser.py",
-        "sha256": "150f2994dc7e95bea30e7b226d86220eb319fcff64489503df20a307cf7b097c"
+        "sha256": "ebb93339e4164db882bc6a0d4184ba4de53180d9dadada694be3924858dca496"
       },
       {
         "path": "src/gnn/parsers/markdown_parser_parameter.py",
-        "sha256": "2e94e88c79b8998387f2a1c53fe88dcc45adc498c47c30f7ec3bd577a8072061"
+        "sha256": "6451df09a48911c19c562df6a253c263bded17964b345d684b2c2a056d86c18f"
       },
       {
         "path": "src/gnn/parsers/markdown_serializer.py",
-        "sha256": "601db6cd6d27db2177006f9de0bff757fa80e0e87ce51cee4dfde710a4ee3784"
+        "sha256": "efbddef1a3e2593fe292a53ea986a73ee5419220bf6ae4649bb5347e627ac25e"
       },
       {
         "path": "src/gnn/parsers/maxima_parser.py",
-        "sha256": "020caf88ed81db5d6353598c0bb24c3064632419b39916e09eb949191f1b1f82"
+        "sha256": "e0fc464c47062d33137279a4c4f791ebf126661c0f5551e7a4144ce485250000"
       },
       {
         "path": "src/gnn/parsers/maxima_serializer.py",
@@ -142,7 +142,7 @@
       },
       {
         "path": "src/gnn/parsers/protobuf_parser.py",
-        "sha256": "59e167e75bba1ea9268f0ecdc44a0799eff9cac2c2c7b216540fc4730abd000b"
+        "sha256": "32786602f6dd083704ba2c4fe7b6a8c58d4be8862312cc0bd78a49006d915a65"
       },
       {
         "path": "src/gnn/parsers/protobuf_serializer.py",
@@ -150,7 +150,7 @@
       },
       {
         "path": "src/gnn/parsers/python_parser.py",
-        "sha256": "0f6bd6506353e25a52776cee08afe53275b5979f6912e1469483536f93e869a5"
+        "sha256": "238bd168b20cd06f5112f1c51e40b3d0b1b047431d0eae95ca924a1bac7b9273"
       },
       {
         "path": "src/gnn/parsers/python_serializer.py",
@@ -166,7 +166,7 @@
       },
       {
         "path": "src/gnn/parsers/schema_parser.py",
-        "sha256": "5cc7c5c5180b58adca322a0bcaf5c8a5dbd9b69ee6a88b015cf4e73a8d84a8f3"
+        "sha256": "404cdccb4e0f8214c5766d20fd314a661f88e9daf8efaac9106a50d9828c112a"
       },
       {
         "path": "src/gnn/parsers/schema_serializer.py",
@@ -174,11 +174,11 @@
       },
       {
         "path": "src/gnn/parsers/system.py",
-        "sha256": "137abdf98ce81ee9482c5562c0191e39e6da1bfef0ee843b7c132991ad484bde"
+        "sha256": "8a8db7d9a4d4012b9944867368639169d30babf9237967eb17eef4c6cd56d513"
       },
       {
         "path": "src/gnn/parsers/temporal_parser.py",
-        "sha256": "809fc03d63664d43573524ff00f37da77331bcfa41866dd457eaa5f443960d74"
+        "sha256": "ee1e61c80e0da9af4d9870411d1938bd279402b21ff200b37ec9be066aad2cc9"
       },
       {
         "path": "src/gnn/parsers/temporal_serializer.py",
@@ -194,11 +194,11 @@
       },
       {
         "path": "src/gnn/parsers/xml_parser.py",
-        "sha256": "ec81207542783a5009b9b3f11e1139d8139cff2fa8611be58676a2f650fba090"
+        "sha256": "097e756a79e5f890df2ec2048a42e84b5c3f630dfdd800250fdaef2a11038c65"
       },
       {
         "path": "src/gnn/parsers/xml_serializer.py",
-        "sha256": "4ae7e97eaad76b8df99c06a9006dc6dbbcf141cb34a1d3a955c0019ec448957e"
+        "sha256": "d288ef3a669b19d43579f03dfc72762b10c572ef5cb9e0d1a6f5cb64bb70e1ac"
       },
       {
         "path": "src/gnn/parsers/xsd_serializer.py",
@@ -206,11 +206,11 @@
       },
       {
         "path": "src/gnn/parsers/yaml_parser.py",
-        "sha256": "86670aed8a81116a54a2fdcdfea1139c7eb387d7444883640d0e02fc8d3fa99b"
+        "sha256": "d563cc9dfce3e673e8576128c6c972c461e0a93ee14d0cd5ada767dbff39c8f8"
       },
       {
         "path": "src/gnn/parsers/yaml_serializer.py",
-        "sha256": "5addbf37cc8e11e74b876bc421480833e69d7316539359984ee66189d0437343"
+        "sha256": "91e8f0565d1b249ece167ba0d5db6d85f92f6479f3fe852860b270ce403e27fb"
       },
       {
         "path": "src/gnn/parsers/znotation_serializer.py",
