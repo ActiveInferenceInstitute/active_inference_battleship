@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.5.1 — GNN model provenance
+
+- Reimport the compiled model with released GNN v5.2.0. The browser and core package include its new source provenance and retain the same model parameters.
 
 - Prepare genuine registry manifests and complete dependency payloads in a
   task-private online setup consumer, so cold hosted caches can satisfy the

@@ -1,6 +1,8 @@
 # GitHub release and Zenodo archive
 
-Version **0.5.0**, October 26, 2026, from the **Active Inference Institute**.
+Software version **0.5.1** is available from the [GitHub release](https://github.com/ActiveInferenceInstitute/active_inference_battleship/releases/tag/v0.5.1). The dashboard and core package contain the model compiled with GNN v5.2.0.
+
+The archived manuscript edition is **0.5.0**, October 26, 2026, from the **Active Inference Institute**.
 
 - [Live dashboard](https://activeinferenceinstitute.github.io/active_inference_battleship/) and [online manuscript](https://activeinferenceinstitute.github.io/active_inference_battleship/paper/), served by GitHub Pages.
 - [Public source](https://github.com/ActiveInferenceInstitute/active_inference_battleship) and [exact v0.5.0 release](https://github.com/ActiveInferenceInstitute/active_inference_battleship/releases/tag/v0.5.0).
