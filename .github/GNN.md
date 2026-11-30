@@ -1,7 +1,7 @@
 # GNN conformance
 
 The [`ci.yml`](workflows/ci.yml) job key is `model-check`; its display name is
-`gnn conformance (pinned)`. It runs `bun run gate all` on pushes to `main` and pull
+`gnn conformance (pinned)`. The workflow defines `bun run gate all` for pushes to `main` and pull
 requests: lint, types, documentation checks, full tests with coverage, and the
 production build. Dependencies and tooling are set up once. The workflow uses
 commit-pinned `oven-sh/setup-bun` and `astral-sh/setup-uv`, not an organization
@@ -53,7 +53,7 @@ wrapper could not call `python -m gnn.importers` at all and the migration was
 recorded as blocked; that interim state is superseded by this one. See the
 [GNN–FEP contract](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/docs/workflows/gnn-fep.md).
 
-Hosted CI creates a vault-shaped root and installs managed uv Python beneath it;
+The job definition creates a vault-shaped root and installs managed uv Python beneath it;
 both the interpreter's prefix and base prefix must resolve there. The pin is
 not the upstream checkout's working HEAD.
 

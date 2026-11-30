@@ -64,16 +64,17 @@ Those commands assume the source checkout prerequisites below. A built local arc
 
 ## Run locally
 
-Source development uses Bun 1.4.4 or later, with caches bound to a mounted GitVault checkout. The fast gate does not need the Python parser. Full parser/package/build workflows additionally require uv and the local `ActiveInferenceInstitute/Public/Generalized_Notation_Notation` repository with its working Python environment. Google Chrome is additionally required for browser tests and the performance audit. The application itself has no browser extension, login, cloud service, API key, or runtime Python requirement. The built core package also runs in Node; see its separate runtime qualifications in the [package guide](docs/guides/PACKAGE.md) and the [run guide](docs/RUN_GUIDE.md).
+Source development uses Bun 1.4.4 or later, with caches bound to a mounted GitVault checkout. The fast gate does not need the Python parser. Full parser/package/build workflows additionally require uv and the local `Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation` repository under the vault root with its working Python environment. Google Chrome is additionally required for browser tests and the performance audit. The application itself has no browser extension, login, cloud service, API key, or runtime Python requirement. The built core package also runs in Node; see its separate runtime qualifications in the [package guide](docs/guides/PACKAGE.md) and the [run guide](docs/RUN_GUIDE.md).
 
-From this project directory:
+From the project directory, set `VAULT_ROOT` to the mounted GitVault ancestor
+that contains `vault.toml` and `Username/`:
 
 ```sh
-task_vault_root="$(cd ../../../.. && pwd)"
-export TMPDIR="${task_vault_root}/Local/cache/active-inference-battleship/tmp"
-export BUN_INSTALL_CACHE_DIR="${task_vault_root}/Local/cache/active-inference-battleship/bun"
-export UV_CACHE_DIR="${task_vault_root}/Local/cache/active-inference-battleship/uv"
-export UV_PYTHON_INSTALL_DIR="${task_vault_root}/Local/runtimes/uv-python"
+: "${VAULT_ROOT:?Set VAULT_ROOT to the mounted GitVault root}"
+export TMPDIR="${VAULT_ROOT}/Local/cache/active-inference-battleship/tmp"
+export BUN_INSTALL_CACHE_DIR="${VAULT_ROOT}/Local/cache/active-inference-battleship/bun"
+export UV_CACHE_DIR="${VAULT_ROOT}/Local/cache/active-inference-battleship/uv"
+export UV_PYTHON_INSTALL_DIR="${VAULT_ROOT}/Local/runtimes/uv-python"
 export UV_LINK_MODE=copy
 mkdir -p "${TMPDIR}" "${BUN_INSTALL_CACHE_DIR}"
 bun install --frozen-lockfile
@@ -85,7 +86,9 @@ Open **http://127.0.0.1:5186**. The server binds to loopback. Its port is strict
 
 All project task scripts bind caches and temporary directories to GitVault automatically. The exported variables above also keep the initial package installation external. Preserve GitVault repository leases when running development/gates alongside other owners; do not remove lock files. The public source is versioned in the repository linked above; local private development copies may retain independent Git state.
 
-To rebuild after an intentional GNN specification change:
+To rebuild after an intentional GNN specification change, prime the offline
+package-test cache during the authorized online setup described in the
+[run guide](docs/RUN_GUIDE.md), then run:
 
 ```sh
 bun run model:import
@@ -94,7 +97,7 @@ bun run gate all
 
 The canonical [`models/gnn.pin.json`](models/gnn.pin.json) uses schema `gnn-importer-pin/v1`, recorded `2026-11-28`, and pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.0`, commit `4a7cccce6d4d7cb483f00323ec5cdd79300f3464`. Import and freshness checks read that pin, not the checkout's working HEAD, and the pinned revision's own `gnn.importers` reader validates the pin, the [pointer](.github/GNN.md) and the specification. The importer resolves the canonical GNN checkout beneath the detected vault root, so isolated staging copies work at different directory depths. Override `GNN_ROOT` and `GNN_PYTHON` when needed. Both Python's `sys.prefix` and `sys.base_prefix` must resolve on GitVault. Do not replace its Python or install into the upstream environment just to run this project.
 
-Hosted CI runs `bun run gate all` on pushes to `main` and pull requests in job `model-check`, displayed as `gnn conformance (pinned)`. It uses commit-pinned Bun and uv setup actions, with setup/install once, not an organization composite Python/uv action. CI assembles the same vault-shaped root, fetches the pinned upstream revision, and installs managed Python beneath the vault so both Python prefixes resolve there. A pin that no longer resolves, a tag that moves off the pinned commit, or a specification change without a rebuilt compiled model fails the job. See the [GNN CI pointer](.github/GNN.md).
+The workflow defines `bun run gate all` for pushes to `main` and pull requests in job `model-check`, displayed as `gnn conformance (pinned)`. It uses commit-pinned Bun and uv setup actions and installs dependencies once. The job provisions a vault-shaped root, the pinned upstream revision, and managed Python with both Python prefixes inside the vault. An unresolved pin, moved tag, or stale compiled model fails the job. See the [GNN CI pointer](.github/GNN.md).
 
 For a production build:
 
@@ -188,7 +191,11 @@ bun run test:browser-matrix # source-bound cases; each new case gets a fresh bro
 bun run audit:react       # actual src scan; no telemetry or remote dependency scan
 ```
 
-Fast tests select every `tests/*.test.ts` except `model.test.ts` and `package.test.ts`; the full test arm retains both real Python parser and installed-package subprocess suites. `all` deduplicates their shared GNN check with the production build. Neither fast nor all automatically runs browser tests, negative controls, Lighthouse, or manuscript rendering.
+Fast tests select every `tests/*.test.ts` except `model.test.ts`,
+`package.test.ts`, and `manuscript-launchers.test.ts`. The full test arm
+includes all three subprocess suites. `all` deduplicates their shared GNN
+check with the production build. Browser tests, negative controls,
+Lighthouse, and manuscript rendering have separate commands.
 
 `test:e2e` serves the existing production `dist/` on port 5187; run `build` first. Reports, screenshots, and failed traces are retained at the local `test-results/` path. Full-test coverage describes the **imported core, model schema, and contract helpers**, not UI coverage or the whole upstream repository. Browser tests exercise the rendered UI separately. The [run guide](docs/RUN_GUIDE.md) and [verification protocol](docs/validation/VERIFICATION.md) define the gates; current measurements live in the [generated timing document](docs/_generated/gate-timings.md).
 

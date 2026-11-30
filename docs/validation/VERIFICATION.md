@@ -91,7 +91,7 @@ checks real Python prefix/base-prefix custody on GitVault before importing.
 `typecheck` and `lint` run strict TypeScript and the installed Biome binary.
 `audit:react` scans actual source paths; a zero-file scan is not evidence.
 
-Hosted CI runs `bun run gate all` in job `model-check`, displayed as
+The workflow defines `bun run gate all` in job `model-check`, displayed as
 `gnn conformance (pinned)`. It installs dependencies once and uses commit-pinned
 `oven-sh/setup-bun` and `astral-sh/setup-uv` actions, not an organization composite
 Python/uv action. Its vault-shaped root and managed interpreter preserve the same
