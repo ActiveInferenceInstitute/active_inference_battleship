@@ -18,10 +18,17 @@ hand-edit generated outputs.
 
 ## Reproducing
 
+For current `main`, [the research requalification issue](https://github.com/ActiveInferenceInstitute/active_inference_battleship/issues/30)
+tracks the source inventory and receipt renewal required before rendering.
+The [v0.5.0 release](https://github.com/ActiveInferenceInstitute/active_inference_battleship/releases/tag/v0.5.0)
+contains the published editions.
+
+Set `VAULT_ROOT` to the mounted GitVault ancestor of the project checkout.
+
 ```sh
-task_vault_root="$(cd ../../../.. && pwd)"
-export TEMPLATE_ROOT="${task_vault_root}/Username/docxology/Public/template"
-export TEMPLATE_PYTHON="${task_vault_root}/Local/cache/active-inference-battleship/template-python/bin/python"
+: "${VAULT_ROOT:?Set VAULT_ROOT to the mounted GitVault root}"
+export TEMPLATE_ROOT="${VAULT_ROOT}/Username/docxology/Public/template"
+export TEMPLATE_PYTHON="${VAULT_ROOT}/Local/cache/active-inference-battleship/template-python/bin/python"
 bun run manuscript:render
 ```
 
@@ -53,5 +60,5 @@ bun run manuscript:verify
 
 These commands also need the real render outputs; they are not implied by render
 success. The historical default LibreOffice location is not currently installed
-on the working machine. See [`../docs/publication/MANUSCRIPT.md`](../publication/MANUSCRIPT.md) for
+on the working machine. See the [manuscript publication guide](../publication/MANUSCRIPT.md) for
 tool requirements, variable/snapshot custody, and historical verification limits.
