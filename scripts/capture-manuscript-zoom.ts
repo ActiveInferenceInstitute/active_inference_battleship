@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, mkdtemp } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, expect } from "@playwright/test";
+import { chromeTemporary } from "./chrome-temporary";
 import {
   checkClearSpeakPreferences,
   checkMathDialog,
@@ -19,11 +20,12 @@ if (await Bun.file(join(projectRoot, "output/native-zoom.json")).exists())
 const paintFrames: Awaited<ReturnType<typeof captureReadingFrame>>[] = [];
 const env = externalEnvironment();
 const profile = await mkdtemp(join(env["TMPDIR"] ?? "", "paper-native-zoom-"));
+const browserTemporary = chromeTemporary(env);
 const context = await chromium.launchPersistentContext(profile, {
   channel: "chrome",
   headless: false,
   viewport: null,
-  env,
+  env: browserTemporary.env,
   args: ["--window-size=1440,1080"],
 });
 const output = join(projectRoot, "output/qa/zoom");
@@ -147,4 +149,5 @@ try {
   console.log(JSON.stringify({ before, after, captures: captures.length }));
 } finally {
   await context.close();
+  browserTemporary.remove();
 }

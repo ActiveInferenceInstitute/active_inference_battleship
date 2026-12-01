@@ -18,6 +18,7 @@ and [`../research/`](../research/README.md); domain logic stays in those modules
 | `browser-matrix.ts`, `browser-receipts.ts`       | Browser matrix and receipt capture.                                                                                                                                                                                 |
 | `capture-*.ts`                                   | Dashboard/manuscript screenshot capture for figures.                                                                                                                                                                |
 | `test-reader-*.ts`                               | Reader loading, failure, cascade, table, image, and native-lifecycle checks.                                                                                                                                        |
+| `chrome-temporary.ts`                            | Short per-run Chrome TMPDIR for the reader cameras and checks, sized to fit the singleton socket path.                                                                                                              |
 | `paths.ts`, `declarations.ts`                    | GitVault path resolution and package declarations.                                                                                                                                                                  |
 
 ## Examples

@@ -60,6 +60,15 @@ bun run manuscript:verify
 ```
 
 These commands also need the real render outputs; they are not implied by render
-success. The historical default LibreOffice location is not currently installed
+success.
+
+The HTML reader cameras are a further separate workflow. Serve `output/web` on
+`127.0.0.1:5196` (or set `MANUSCRIPT_URL`), then run
+`bun scripts/capture-manuscript.ts`, `bun scripts/capture-manuscript-menus.ts`,
+`bun scripts/capture-manuscript-zoom.ts` (visible Chrome; needs a display) and the
+`scripts/test-reader-*.ts` checks. Their screenshots and manifests are written to
+the ignored `output/` directory and are review evidence, not committed files.
+Chrome receives a short per-run temporary directory so that its singleton socket
+path fits the Unix limit; everything else stays on GitVault. The historical default LibreOffice location is not currently installed
 on the working machine. See the [manuscript publication guide](../publication/MANUSCRIPT.md) for
 tool requirements, variable/snapshot custody, and historical verification limits.
