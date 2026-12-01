@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "completedAt": "2026-10-26T00:05:09.868Z",
-  "preexecutionSha256": "807ed64968dd87e7a364efd303bc619de05153d6b9751a6a1c54b3f9d0274349",
+  "completedAt": "2026-12-01T02:59:15.382Z",
+  "preexecutionSha256": "92c74bad0994672f4aeec294a0be4dd137fdf5cf22807f56ec3ae918bfa7b214",
   "cases": [
     {
       "count": 256,
@@ -245206,7 +245206,7 @@
           "hit": false,
           "hits": 0,
           "predictedHit": 0.2236328125,
-          "expectedInformation": 0.5314675868844972,
+          "expectedInformation": 0.5314675868844974,
           "posteriorEntropy": 8.064636475774222,
           "survivingLabels": 3180
         },
@@ -245457,7 +245457,7 @@
           "hit": false,
           "hits": 0,
           "predictedHit": 0.2236328125,
-          "expectedInformation": 0.5314675868844972,
+          "expectedInformation": 0.5314675868844974,
           "posteriorEntropy": 8.064636475774222,
           "survivingLabels": 3180
         },
@@ -245690,7 +245690,7 @@
           "hit": false,
           "hits": 0,
           "predictedHit": 0.2236328125,
-          "expectedInformation": 0.5314675868844972,
+          "expectedInformation": 0.5314675868844974,
           "posteriorEntropy": 8.064636475774222,
           "survivingLabels": 3180
         },
@@ -245941,7 +245941,7 @@
           "hit": false,
           "hits": 0,
           "predictedHit": 0.2236328125,
-          "expectedInformation": 0.5314675868844972,
+          "expectedInformation": 0.5314675868844974,
           "posteriorEntropy": 8.064636475774222,
           "survivingLabels": 3180
         },
@@ -273076,7 +273076,7 @@
           "hit": true,
           "hits": 3,
           "predictedHit": 0.6256410256410245,
-          "expectedInformation": 0.6612349090186712,
+          "expectedInformation": 0.6612349090186711,
           "posteriorEntropy": 4.804021044733257,
           "survivingLabels": 122
         },
@@ -273542,7 +273542,7 @@
           "hit": true,
           "hits": 3,
           "predictedHit": 0.6256410256410245,
-          "expectedInformation": 0.6612349090186712,
+          "expectedInformation": 0.6612349090186711,
           "posteriorEntropy": 4.804021044733257,
           "survivingLabels": 122
         },
@@ -273784,7 +273784,7 @@
           "hit": true,
           "hits": 3,
           "predictedHit": 0.6256410256410245,
-          "expectedInformation": 0.6612349090186712,
+          "expectedInformation": 0.6612349090186711,
           "posteriorEntropy": 4.804021044733257,
           "survivingLabels": 122
         },
@@ -317223,7 +317223,7 @@
           "hit": false,
           "hits": 0,
           "predictedHit": 0.14159292035398277,
-          "expectedInformation": 0.4078445933082296,
+          "expectedInformation": 0.40784459330822964,
           "posteriorEntropy": 7.519149957669823,
           "survivingLabels": 1843
         },
@@ -334547,7 +334547,7 @@
           "hit": false,
           "hits": 0,
           "predictedHit": 0.2236328125,
-          "expectedInformation": 0.5314675868844972,
+          "expectedInformation": 0.5314675868844974,
           "posteriorEntropy": 8.064636475774222,
           "survivingLabels": 3180
         },
@@ -334762,7 +334762,7 @@
           "hit": false,
           "hits": 0,
           "predictedHit": 0.2236328125,
-          "expectedInformation": 0.5314675868844972,
+          "expectedInformation": 0.5314675868844974,
           "posteriorEntropy": 8.064636475774222,
           "survivingLabels": 3180
         },
@@ -334986,7 +334986,7 @@
           "hit": false,
           "hits": 0,
           "predictedHit": 0.2236328125,
-          "expectedInformation": 0.5314675868844972,
+          "expectedInformation": 0.5314675868844974,
           "posteriorEntropy": 8.064636475774222,
           "survivingLabels": 3180
         },
@@ -335201,7 +335201,7 @@
           "hit": false,
           "hits": 0,
           "predictedHit": 0.2236328125,
-          "expectedInformation": 0.5314675868844972,
+          "expectedInformation": 0.5314675868844974,
           "posteriorEntropy": 8.064636475774222,
           "survivingLabels": 3180
         },
@@ -335246,7 +335246,7 @@
           "hit": true,
           "hits": 3,
           "predictedHit": 0.6075268817204297,
-          "expectedInformation": 0.6698414978082174,
+          "expectedInformation": 0.6698414978082173,
           "posteriorEntropy": 4.727387818712341,
           "survivingLabels": 113
         },
@@ -361580,7 +361580,7 @@
           "hit": false,
           "hits": 0,
           "predictedHit": 0.2236328125,
-          "expectedInformation": 0.5314675868844972,
+          "expectedInformation": 0.5314675868844974,
           "posteriorEntropy": 8.064636475774222,
           "survivingLabels": 3180
         },
@@ -361804,7 +361804,7 @@
           "hit": false,
           "hits": 0,
           "predictedHit": 0.2236328125,
-          "expectedInformation": 0.5314675868844972,
+          "expectedInformation": 0.5314675868844974,
           "posteriorEntropy": 8.064636475774222,
           "survivingLabels": 3180
         },
@@ -362028,7 +362028,7 @@
           "hit": false,
           "hits": 0,
           "predictedHit": 0.2236328125,
-          "expectedInformation": 0.5314675868844972,
+          "expectedInformation": 0.5314675868844974,
           "posteriorEntropy": 8.064636475774222,
           "survivingLabels": 3180
         },
@@ -362252,7 +362252,7 @@
           "hit": false,
           "hits": 0,
           "predictedHit": 0.2236328125,
-          "expectedInformation": 0.5314675868844972,
+          "expectedInformation": 0.5314675868844974,
           "posteriorEntropy": 8.064636475774222,
           "survivingLabels": 3180
         },
