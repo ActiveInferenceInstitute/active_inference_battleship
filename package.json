@@ -1,6 +1,6 @@
 {
   "name": "active-inference-battleship",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "type": "module",
   "description": "A GNN-specified Battleship game and inspectable active inference dashboard from the Active Inference Institute",

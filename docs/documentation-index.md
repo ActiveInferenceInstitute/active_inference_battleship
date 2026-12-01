@@ -23,7 +23,7 @@ original scope and do not establish acceptance of the current checkout.
 | [ORGANIZATION_MIGRATION.md](architecture/ORGANIZATION_MIGRATION.md) | Organization transfer and retained release history. |
 | [PACKAGE.md](guides/PACKAGE.md) | Core package, CLI, and analysis formats. |
 | [PACKAGE_UPDATE_ACCEPTANCE.md](validation/PACKAGE_UPDATE_ACCEPTANCE.md) | Historical package/manuscript handoff. |
-| [PUBLICATION.md](publication/PUBLICATION.md) | Public v0.5.0 release, DOI, and companions. |
+| [PUBLICATION.md](publication/PUBLICATION.md) | Software release v0.5.1, v0.5.0 manuscript edition, DOI, and companions. |
 | [README.md](README.md) | Topic-oriented documentation hub. |
 | [RELEASE_PLAN.md](publication/RELEASE_PLAN.md) | GitHub and Zenodo release plan. |
 | [RUN_GUIDE.md](RUN_GUIDE.md) | Gate commands, aliases, environments, and release workflow. |

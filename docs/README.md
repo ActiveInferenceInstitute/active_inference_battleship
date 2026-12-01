@@ -23,7 +23,7 @@ for commands and environment prerequisites, and consult the
 
 | Document | What it covers |
 | --- | --- |
-| [`PUBLICATION.md`](publication/PUBLICATION.md) | Public release v0.5.0, DOI, and the reproducibility companions. |
+| [`PUBLICATION.md`](publication/PUBLICATION.md) | Software release v0.5.1, the v0.5.0 manuscript edition and DOI, and the reproducibility companions. |
 | [`RELEASE_PLAN.md`](publication/RELEASE_PLAN.md) | GitHub release and Zenodo archive plan. |
 | [`ORGANIZATION_MIGRATION.md`](architecture/ORGANIZATION_MIGRATION.md) | Ownership transfer to the organization and the retained historical releases. |
 
