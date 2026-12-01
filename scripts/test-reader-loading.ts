@@ -2,6 +2,7 @@
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, expect, type Page } from "@playwright/test";
+import { chromeTemporary } from "./chrome-temporary";
 import { waitForReader } from "./manuscript-menus";
 import { externalEnvironment } from "./paths";
 
@@ -17,11 +18,16 @@ const env = externalEnvironment();
 const output = await mkdtemp(join(env["TMPDIR"] ?? "", "reader-loading-"));
 const url = process.env["MANUSCRIPT_URL"] ?? "http://127.0.0.1:5196";
 const dependency = "https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js";
+const browserTemporary = chromeTemporary({
+  ...env,
+  TMPDIR: output,
+  XDG_CACHE_HOME: join(output, "cache"),
+});
 const context = await chromium.launchPersistentContext(join(output, "chrome"), {
   channel: "chrome",
   headless: true,
   viewport: { width: 390, height: 844 },
-  env: { ...env, TMPDIR: output, XDG_CACHE_HOME: join(output, "cache") },
+  env: browserTemporary.env,
 });
 const errors: string[] = [];
 const captures: string[] = [];
@@ -301,6 +307,7 @@ try {
   throw error;
 } finally {
   await context.close();
+  browserTemporary.remove();
   await writeFile(join(output, "results.json"), `${JSON.stringify(report, null, 2)}\n`);
   console.log(
     JSON.stringify({

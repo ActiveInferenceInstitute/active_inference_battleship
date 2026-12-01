@@ -2,6 +2,7 @@ import { mkdtemp } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium, expect, type Page } from "@playwright/test";
+import { chromeTemporary } from "./chrome-temporary";
 import type * as MenuHelpers from "./manuscript-menus";
 import { externalEnvironment, projectRoot } from "./paths";
 
@@ -40,11 +41,16 @@ const {
   openClearSpeakMenu,
   waitForReader,
 } = helpers;
+const browserTemporary = chromeTemporary({
+  ...env,
+  TMPDIR: output,
+  XDG_CACHE_HOME: join(output, "cache"),
+});
 const context = await chromium.launchPersistentContext(join(output, "chrome"), {
   channel: "chrome",
   headless: true,
   viewport: { width: 390, height: 1000 },
-  env: { ...env, TMPDIR: output, XDG_CACHE_HOME: join(output, "cache") },
+  env: browserTemporary.env,
 });
 const page = await context.newPage();
 const errors: string[] = [];
@@ -330,4 +336,5 @@ try {
   await Bun.write(receipt, JSON.stringify(result, null, 2));
   console.log(JSON.stringify({ receipt, completed: result.completed, errors: errors.length }));
   await context.close();
+  browserTemporary.remove();
 }

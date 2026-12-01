@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, expect } from "@playwright/test";
+import { chromeTemporary } from "./chrome-temporary";
 import {
   checkClearSpeakPreferences,
   checkExpandedRejections,
@@ -20,10 +21,11 @@ const env = externalEnvironment();
 const profile = await mkdtemp(join(env["TMPDIR"] ?? "", "paper-menu-"));
 const output = join(projectRoot, "output/qa/menus");
 await mkdir(output, { recursive: true });
+const browserTemporary = chromeTemporary(env);
 const context = await chromium.launchPersistentContext(profile, {
   channel: "chrome",
   headless: true,
-  env,
+  env: browserTemporary.env,
   viewport: { width: 1440, height: 1000 },
 });
 const captures: { path: string; sha256: string; width: number; theme: string; y: number }[] = [];
@@ -84,6 +86,7 @@ try {
   throw error;
 } finally {
   await context.close();
+  browserTemporary.remove();
   await writeFile(
     join(
       projectRoot,

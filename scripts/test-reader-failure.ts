@@ -6,6 +6,8 @@ const env = externalEnvironment();
 const root = await mkdtemp(join(env["TMPDIR"] ?? "", "reader-failure-"));
 await cp(join(projectRoot, "scripts"), join(root, "scripts"), { recursive: true });
 await symlink(join(projectRoot, "node_modules"), join(root, "node_modules"), "dir");
+// The producer counts authored figures before launching Chrome; read them in place.
+await symlink(join(projectRoot, "docs"), join(root, "docs"), "dir");
 await mkdir(join(root, "output"));
 const script = join(root, "scripts/capture-manuscript.ts");
 const original = await readFile(script, "utf8");

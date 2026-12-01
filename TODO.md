@@ -33,6 +33,15 @@ Current gate measurements belong in the
       hosted gate. Decide whether manuscript acceptance becomes a
       gate arm or a named release step before the next publication. Owner: the
       maintainer who owns `scripts/run.ts` and the release checklist.
+- [ ] `bun scripts/test-reader-table.ts --legacy-settle` exits nonzero, but at
+      the overwide-caption control (`scripts/test-reader-table.ts` line 50): the
+      retained legacy helper predates caption-glyph containment, so it never
+      reaches the settle cycles. It therefore does not reproduce the nonzero
+      offset failure that `docs/publication/MANUSCRIPT.md` describes. Observed
+      on 2026-12-01; the table check itself passes.
+- [ ] `scripts/audit-performance.ts` and `scripts/test-hmr.ts` still pass the
+      GitVault `TMPDIR` to Chrome, so a deep vault path aborts them at launch.
+      They were not changed or run with the reader-camera fix.
 
 ## Environment prerequisites
 
@@ -49,6 +58,10 @@ Current gate measurements belong in the
       The bounded qualification selected existing compatible interpreters and
       passed real pinned-parser controls without changing provider bytes.
       This closes that selected-runtime proof, not the full release workflow.
+- [ ] The HTML reader cameras need Google Chrome, a display for the native-zoom
+      camera (Xvfb works), the rendered `output/web` served on port 5196, and
+      Georgia or a metric-compatible substitute for the title negative control
+      (`docs/publication/MANUSCRIPT.md`).
 - [ ] Browser acceptance (`bun run test:e2e`) and the optional Lighthouse audit need
       real installed Chrome and a production `dist/` build. The dev server and preview
       use strict ports 5186 and 5187; a port conflict fails instead of falling back.

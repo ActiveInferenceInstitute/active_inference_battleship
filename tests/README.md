@@ -36,6 +36,8 @@ historical suite counts as current measurements.
 | `model.test.ts`, `package.test.ts`, `package-tools.test.ts` | Model contract and package/CLI behaviour.           |
 | `paired-search.test.ts`, `research.test.ts`                 | Strategy-study logic.                               |
 | `browser-receipts.test.ts`                                  | Browser receipt contract.                           |
+| `chrome-temporary.test.ts`                                  | Chrome's per-run temporary directory selection.     |
+| `reader-paint.test.ts`                                      | Reader paint validator interpreter selection.       |
 | `fixtures/`                                                 | Small deterministic fixtures.                       |
 
 Do not weaken strict schemas or replay validation to pass a test. See
