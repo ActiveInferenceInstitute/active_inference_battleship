@@ -4,6 +4,7 @@ import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium, expect } from "@playwright/test";
+import { chromeTemporary } from "./chrome-temporary";
 import type * as MenuHelpers from "./manuscript-menus";
 import { externalEnvironment, projectRoot } from "./paths";
 
@@ -44,13 +45,18 @@ const report = {
 try {
   for (const width of [1440, 390, 1920])
     for (const theme of ["light", "dark"] as const) {
+      const browserTemporary = chromeTemporary({
+        ...env,
+        TMPDIR: output,
+        XDG_CACHE_HOME: join(output, `${theme}-${width}-cache`),
+      });
       const context = await chromium.launchPersistentContext(
         join(output, `${theme}-${width}-profile`),
         {
           channel: "chrome",
           headless: true,
           viewport: { width, height: 1000 },
-          env: { ...env, TMPDIR: output, XDG_CACHE_HOME: join(output, `${theme}-${width}-cache`) },
+          env: browserTemporary.env,
         },
       );
       try {
@@ -90,6 +96,7 @@ try {
         );
       } finally {
         await context.close();
+        browserTemporary.remove();
       }
     }
   expect(errors).toEqual([]);

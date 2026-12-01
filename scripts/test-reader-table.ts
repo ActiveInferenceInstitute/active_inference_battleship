@@ -1,6 +1,7 @@
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, expect } from "@playwright/test";
+import { chromeTemporary } from "./chrome-temporary";
 import { waitForReader } from "./manuscript-menus";
 import { externalEnvironment } from "./paths";
 
@@ -12,10 +13,11 @@ const { assertTableReadingOrigin, checkAndResetTableScroll, tableReadingOrigin }
 
 const env = externalEnvironment();
 const output = await mkdtemp(join(env["TMPDIR"] ?? "", "reader-table-"));
+const browserTemporary = chromeTemporary(env);
 const context = await chromium.launchPersistentContext(join(output, "profile"), {
   channel: "chrome",
   headless: true,
-  env,
+  env: browserTemporary.env,
   viewport: { width: 390, height: 1000 },
 });
 const rows = [];
@@ -86,4 +88,5 @@ try {
   );
 } finally {
   await context.close();
+  browserTemporary.remove();
 }

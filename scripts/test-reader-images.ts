@@ -1,6 +1,7 @@
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, expect } from "@playwright/test";
+import { chromeTemporary } from "./chrome-temporary";
 import { externalEnvironment } from "./paths";
 import { inspectReadyFigures } from "./reader-images";
 
@@ -9,11 +10,16 @@ for (const option of process.argv.slice(2))
   if (option !== "--legacy-measure") throw new Error(`Unknown image option: ${option}`);
 const env = externalEnvironment(),
   output = await mkdtemp(join(env["TMPDIR"] ?? "", "reader-images-"));
+const browserTemporary = chromeTemporary({
+  ...env,
+  TMPDIR: output,
+  XDG_CACHE_HOME: join(output, "cache"),
+});
 const context = await chromium.launchPersistentContext(join(output, "chrome"), {
   channel: "chrome",
   headless: true,
   viewport: { width: 390, height: 1000 },
-  env: { ...env, TMPDIR: output, XDG_CACHE_HOME: join(output, "cache") },
+  env: browserTemporary.env,
 });
 const report = {
   completed: false,
@@ -99,6 +105,7 @@ try {
 } finally {
   release();
   await context.close();
+  browserTemporary.remove();
   await writeFile(join(output, "results.json"), JSON.stringify(report, null, 2));
   console.log(JSON.stringify({ output, ...report }));
 }
