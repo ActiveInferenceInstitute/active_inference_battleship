@@ -37,7 +37,7 @@ def project_metadata(root: Path = ROOT) -> dict:
         metadata["softwareDoi"] is not None):
         raise ValueError("Inconsistent published project metadata")
     if (config["paper"]["title"] != metadata["title"] or
-        config["paper"]["version"] != metadata["version"] or
+        config["paper"]["version"] != metadata["manuscriptVersion"] or
         config["metadata"]["language"] != metadata["language"] or
         config["publication"]["release_status"] != metadata["releaseStatus"] or
         config["publication"].get("doi") != metadata["manuscriptDoi"]):
