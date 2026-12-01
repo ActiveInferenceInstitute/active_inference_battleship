@@ -604,7 +604,7 @@ class ResearchCustodyTests(unittest.TestCase):
         from research.publication_style import author_contact, validate_design_sources, validate_cover_text
         for name in ("config.yaml", "preamble.md", "web.css"):
             target = self.root/"docs"/"manuscript"/name
-            target.parent.mkdir(exist_ok=True)
+            target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT/"docs"/"manuscript"/name, target)
         design = validate_design_sources(self.root)
         contact = design["contact"]
