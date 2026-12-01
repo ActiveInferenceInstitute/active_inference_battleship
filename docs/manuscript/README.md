@@ -70,6 +70,10 @@ The HTML reader cameras are a further separate workflow. Serve `output/web` on
 the ignored `output/` directory and are review evidence, not committed files.
 Chrome receives a short per-run temporary directory so that its singleton socket
 path fits the Unix limit; everything else stays on GitVault. Their paint validator
-(`research.capture_pixels`) runs on the same `TEMPLATE_PYTHON` as rendering. The historical default LibreOffice location is not currently installed
+(`research.capture_pixels`) runs on the same `TEMPLATE_PYTHON` as rendering. The
+reader text is set in Georgia; on a host without it, provide Georgia or a
+metric-compatible substitute first (see the
+[publication guide](../publication/MANUSCRIPT.md)), because the title
+negative control depends on Georgia's line breaks. The historical default LibreOffice location is not currently installed
 on the working machine. See the [manuscript publication guide](../publication/MANUSCRIPT.md) for
 tool requirements, variable/snapshot custody, and historical verification limits.
