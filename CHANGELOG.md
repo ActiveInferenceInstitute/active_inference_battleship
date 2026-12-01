@@ -2,6 +2,32 @@
 
 ## Unreleased
 
+- Renew the B1 and BT05 research receipts at the GNN `v5.4.0` pin under the
+  owner's 2026-12-01 authorization, following the preservation-first sequence
+  with byte-identical frozen protocol and case files. Every discrete result
+  reproduces: all 128 B1 cases and 1,280 BT05 searches choose the same cells
+  with the same outcomes, and `summary.csv` and `comparisons.csv` are
+  byte-identical. Floating-point values differ by at most 7.8e-16. The renewed
+  receipts bind the complete source inventories (865 B1 and 868 BT05 paths)
+  and the actual Bun runtime. The superseded receipts
+  remain in git history at `c6487e7` and in the `v0.5.0` release.
+- Regenerate the eight dashboard captures with
+  `scripts/capture-dashboard-for-manuscript.ts`, then the figures, opening
+  plates and their receipts with `bun run manuscript:figures`. The owner
+  accepted these regenerated assets on 2026-12-01. The captured game state,
+  replay and analysis exports are unchanged.
+- Restore manuscript rendering after the move to `docs/manuscript/`. The DOCX
+  bibliography argument referenced an undefined name, the staged PDF workspace
+  lacked the `../../docs/manuscript` sources that the preamble and the
+  template's cover image resolve from `output/pdf`, and a design-contract test
+  created its fixture directory without parents. The strategy results
+  generator now emits the same `../../research/STRATEGY_STUDY.md` link as the
+  committed section.
+- Align `biome.json` with the pinned Biome 2.6.8 CLI and apply its formatter
+  output to two scripts.
+- Edition decision (owner, 2026-12-01): this GNN pin update keeps the published
+  v0.5.0 edition and its Zenodo record (DOI 10.5281/zenodo.23676081). No new
+  edition or archive is created; a later edition remains possible.
 - Prepare genuine registry manifests and complete dependency payloads in a
   task-private online setup consumer, so cold hosted caches can satisfy the
   unchanged offline archive-consumer acceptance without modifying root tooling.
