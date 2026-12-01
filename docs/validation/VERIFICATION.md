@@ -85,7 +85,7 @@ specification, upstream revision, and parser-directory source digest. It does no
 substitute the checkout's working HEAD. A stale result is an error. The bridge
 checks real Python prefix/base-prefix custody on GitVault before importing.
 [`models/gnn.pin.json`](../../models/gnn.pin.json) uses `gnn-importer-pin/v1` and pins
-`v5.2.0` at `4a7cccce6d4d7cb483f00323ec5cdd79300f3464`; the pinned revision's own
+`v5.4.0` at `e2bba8ae2bb5c656558a59cfa5927229f3f4e436`; the pinned revision's own
 `gnn.importers` reader, not a local copy, validates the pin, the
 [pointer](../../.github/GNN.md) and the specification.
 `typecheck` and `lint` run strict TypeScript and the installed Biome binary.
