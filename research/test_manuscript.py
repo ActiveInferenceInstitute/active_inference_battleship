@@ -410,7 +410,8 @@ class ResearchCustodyTests(unittest.TestCase):
         for key,value in (("organization","Active Inference Lab"),
                           ("manuscriptDoi","10.0000/not-assigned"),
                           ("repository","https://example.org/wrong-repository"),
-                          ("title","A mismatched title")):
+                          ("title","A mismatched title"),
+                          ("manuscriptVersion",original["version"]+".1")):
             path.write_text(json.dumps({**original,key:value}))
             with self.assertRaisesRegex(ValueError,"metadata"):
                 project_metadata(self.root)

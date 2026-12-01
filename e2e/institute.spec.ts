@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import project from "../project.json" with { type: "json" };
 import { coordinate } from "../src/core/fleet";
 import { capture } from "./capture";
 
@@ -13,7 +14,7 @@ test("explains and downloads the actual GNN contract with published release meta
   await page.getByRole("button", { name: "Model & guide", exact: true }).click();
   await expect(page.locator(".gnn-stages li")).toHaveCount(5);
   await expect(page.locator(".gnn-pipeline")).toContainText("not a graph neural network");
-  await expect(page.locator(".release-plan")).toContainText("v0.5.0");
+  await expect(page.locator(".release-plan")).toContainText(`v${project.version}`);
   await expect(
     page.getByRole("link", {
       name: "ActiveInferenceInstitute/active_inference_battleship",

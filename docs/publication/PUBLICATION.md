@@ -1,10 +1,11 @@
-# Public release v0.5.0
+# Public releases v0.5.1 and v0.5.0
 
-- [GitHub source and versioned release](https://github.com/ActiveInferenceInstitute/active_inference_battleship/releases/tag/v0.5.0).
+- [GitHub source and the v0.5.1 software release](https://github.com/ActiveInferenceInstitute/active_inference_battleship/releases/tag/v0.5.1), which carries the model compiled with GNN v5.4.0 and the renewed B1/BT05 research receipts.
+- [Version 0.5.0 manuscript edition release](https://github.com/ActiveInferenceInstitute/active_inference_battleship/releases/tag/v0.5.0), with the PDF, Word, reader and lecture downloads.
 - [Zenodo manuscript and companion archive](https://doi.org/10.5281/zenodo.23676081).
 - [Play the dashboard](https://activeinferenceinstitute.github.io/active_inference_battleship/) and [read the manuscript](https://activeinferenceinstitute.github.io/active_inference_battleship/paper/).
 
-The DOI is printed on the PDF cover and appears in the abstract and citation metadata. The archive and repository cross-link. The `gh-pages` branch contains the built static dashboard and the complete paper reader under `paper/`; `main` and tag `v0.5.0` identify source. The repository release supplies checksummed PDF, Word, reader, dashboard, core tarball, and source/research archives. GitHub's automatically generated tag archives also identify the released source.
+The DOI is printed on the PDF cover and appears in the abstract and citation metadata. The archive and repository cross-link. The `gh-pages` branch contains the built static dashboard and the complete paper reader under `paper/`; `main` and tag `v0.5.1` identify the current software source; tag `v0.5.0` identifies the manuscript edition's source. The v0.5.0 release supplies checksummed PDF, Word, reader, dashboard, core tarball, and source/research archives. The v0.5.1 release supplies the checksummed dashboard, core tarball and source archive; it adds no manuscript edition or Zenodo archive. GitHub's automatically generated tag archives also identify the released source.
 
 Software is MIT licensed. The manuscript, original figures, and research data are CC BY 4.0. Third-party dependencies and cited works retain their own rights. There is no package-registry publication and no separate software DOI. The manuscript DOI identifies this deposited paper with its companions.
 
