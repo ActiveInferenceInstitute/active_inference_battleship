@@ -495,10 +495,10 @@
       "annotation": "**"
     }
   ],
-  "resultsSha256": "228ccc83e62c49a71c4f977723088247e3f8af232afa1bfdd407360071353f44",
-  "analysisSha256": "011c9e27027806840735ac5b5138bad2bc6e117e6c3f2434d6a4fbfb5babbc7b",
+  "resultsSha256": "052c2fc0013af05f7a8ab2e7b84155d52911ddb80a0e56331244e3e93762826d",
+  "analysisSha256": "f89d53ef3d99463a510744715f9e21f8c5a8ca46b8b780ee3bf0c7361900f677",
   "runtime": {
-    "numpy": "2.4.1",
-    "scipy": "1.17.1"
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
   }
 }

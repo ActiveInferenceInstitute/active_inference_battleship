@@ -18,10 +18,11 @@ hand-edit generated outputs.
 
 ## Reproducing
 
-For current `main`, [the research requalification issue](https://github.com/ActiveInferenceInstitute/active_inference_battleship/issues/30)
-tracks the source inventory and receipt renewal required before rendering.
-The [v0.5.0 release](https://github.com/ActiveInferenceInstitute/active_inference_battleship/releases/tag/v0.5.0)
-contains the published editions.
+The B1/BT05 research receipts were renewed at the GNN `v5.4.0` pin on
+2026-12-01 ([research requalification issue](https://github.com/ActiveInferenceInstitute/active_inference_battleship/issues/30)),
+so current `main` renders. The
+[v0.5.0 release](https://github.com/ActiveInferenceInstitute/active_inference_battleship/releases/tag/v0.5.0)
+contains the published editions; that pin update created no new edition.
 
 Set `VAULT_ROOT` to the mounted GitVault ancestor of the project checkout.
 

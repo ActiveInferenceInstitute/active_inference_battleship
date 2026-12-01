@@ -17,7 +17,9 @@ const manuscriptSections = (await readdir(join(projectRoot, "docs", "manuscript"
 );
 const expectedFigures = (
   await Promise.all(
-    manuscriptSections.map((name) => readFile(join(projectRoot, "docs", "manuscript", name), "utf8")),
+    manuscriptSections.map((name) =>
+      readFile(join(projectRoot, "docs", "manuscript", name), "utf8"),
+    ),
   )
 ).reduce((count, content) => count + [...content.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].length, 0);
 const profile = await mkdtemp(join(env["TMPDIR"] ?? "", "manuscript-chrome-"));

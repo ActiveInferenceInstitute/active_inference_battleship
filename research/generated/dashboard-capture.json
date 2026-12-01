@@ -1,11 +1,11 @@
 {
   "format": "battleship-manuscript-dashboard-capture",
   "version": 1,
-  "captureScriptSha256": "84b3cdd44bc017d114c8a2b338b4e2646788ea0940f71fdb73eb8aa2ad4c1f78",
+  "captureScriptSha256": "5ad30224da4272cb5c34bfbf1f8904208597532215646eaa48d8c48c13035464",
   "url": "http://127.0.0.1:5186",
-  "capturedAt": "2026-11-12T12:53:42.319Z",
-  "browser": "157.0.8103.51",
-  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "capturedAt": "2026-12-01T03:00:33.613Z",
+  "browser": "158.0.8127.36",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
   "viewport": {
     "width": 1440,
     "height": 1000,
@@ -48,67 +48,67 @@
     "habitStrength": 0
   },
   "servedAssets": {
-    "index.html": "d66389c0fdef6546f086bac2465b06d5ee4618e623d12e26ab4e4313c4d612bc",
-    "robots.txt": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95",
-    "assets/session.worker-DwBOGEP-.js.map": "17119f808eaa893797b82d4c8ee844e67e8061089b03e1da3c49652d0d869736",
-    "assets/index-CZkU47f7.js.map": "7592109576d920a987e6a42f928b58e28e691322332a39fe145b5c781319149e",
-    "assets/session.worker-DwBOGEP-.js": "a8eed960c8f06935ee1864efb31f36e489e781fdcc3786f4595f8475ad869c1c",
-    "assets/index-CZkU47f7.js": "bf4c4b31e866fbba863e5a8ca19ebb5c4e50c7adfb34a9aacf946b0601bf1364",
-    "assets/index-2yf239f7.css": "9f154014f6ae7dee2ae83ddc3de65820d1ae664bbb1054ea307710e2dd193a41"
+    "assets/session.worker-DDg3dm-6.js.map": "ed190bd9ebe949834da9db23be59f462283d9ec0fad814de3affea6c42f71d06",
+    "assets/session.worker-DDg3dm-6.js": "0bd940cdd5ae18ca69ba5de52e6f0643a3b933b42a490220027db5944c3c9731",
+    "assets/index-B0z6efn3.js": "db82b2c1457d6b151a5d36bf48fb856eddb5997c2740d50c57aac91cfa3072b1",
+    "assets/index-B0z6efn3.js.map": "28f6184041d1daea992ae12ff1fe35e874c0f545bdba767d3fc9d91917a35f56",
+    "assets/index-2yf239f7.css": "9f154014f6ae7dee2ae83ddc3de65820d1ae664bbb1054ea307710e2dd193a41",
+    "index.html": "eeaca1f1dbc21a59f6069e1b917bceb05df8b8420a6f6122cbb51f80ef98182c",
+    "robots.txt": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95"
   },
   "captures": [
     {
       "path": "docs/manuscript/figures/dashboard/play-boards.png",
-      "sha256": "880e097f2fd108dd550f4daa645fed731bde7371e2eccd4afb70c8598837034f",
+      "sha256": "1ace07ced5b5bc96b2bf3e17a749276ad3122a450ec3edfbd4c6baae31fc4b4c",
       "region": "panel board-panel",
       "width": 1019.625,
       "height": 766.96875
     },
     {
       "path": "docs/manuscript/figures/dashboard/play-metrics.png",
-      "sha256": "43f7d7f3ab968d0c03e7b1b7f83e5f79e66967ee7dee195f8d58f6e7e44bff1b",
+      "sha256": "2b10aa862acfd3abf43af4c8e42716d4a97d362c41f7206fa33b638d6200c85d",
       "region": "panel metrics-strip",
       "width": 1019.625,
       "height": 145.390625
     },
     {
       "path": "docs/manuscript/figures/dashboard/play-dials.png",
-      "sha256": "cb4143176164f165ccf4725035512800ea5b04c9280f50096f11c7d344d8496b",
+      "sha256": "b8fbb4289d891031f43b76491d9ad5a213f48dee48b20627e9d2405f689bdb93",
       "region": "panel dials",
       "width": 310,
       "height": 186.390625
     },
     {
       "path": "docs/manuscript/figures/dashboard/masthead.png",
-      "sha256": "8dad5151b16e08c810963a5057b736b47d9315942f8310c9e2397b2c3187defc",
+      "sha256": "f221890c421cd41c7eae3878b9300dcf2b3fe5f4042954b092c32389f4d59fe3",
       "region": "masthead",
       "width": 1353.625,
       "height": 92
     },
     {
       "path": "docs/manuscript/figures/dashboard/decision-map.png",
-      "sha256": "120b4efb6aca832ea8416ab34054b29ad1e7cea4757d0ebb781abf4ece196caa",
+      "sha256": "bc48d6680d6621693bc211c0bb874a6a46374652407624ef9dedd61ac15bf262",
       "region": "panel lab-map-panel",
       "width": 1019.625,
       "height": 617.515625
     },
     {
       "path": "docs/manuscript/figures/dashboard/decision-receipt.png",
-      "sha256": "8c69d86c70f326d4f4b96f61facbc5fbc8838b699f8a1524426e975fe318675c",
+      "sha256": "491ea0f674af8026103537eead304230e0526a0db3bc0dc535a1688f22cee136",
       "region": "panel decision-receipt",
       "width": 1019.625,
-      "height": 970.328125
+      "height": 969.328125
     },
     {
       "path": "docs/manuscript/figures/dashboard/action-tradeoff.png",
-      "sha256": "c2c1627bc57ec8108546999022bfd4df644074088799054e7d6c73c9660ceafe",
+      "sha256": "58ecd01e1d736aa64745484c5051b0440ad26917364b94e429369186628a9368",
       "region": "panel action-tradeoff",
       "width": 1019.625,
       "height": 770
     },
     {
       "path": "docs/manuscript/figures/dashboard/action-tradeoff-plot.png",
-      "sha256": "c1d39f87f9098908bc20a8f271ee5a5f1b4cd1858744c2c5c4e910c0011c4eca",
+      "sha256": "05a786db50639e852b6d844633086a02e35f729833c006cc135b5d33583da137",
       "region": "action-tradeoff-plot",
       "width": 969.625,
       "height": 364
