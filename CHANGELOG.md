@@ -2,6 +2,39 @@
 
 ## Unreleased
 
+- Run the HTML reader cameras and reader checks against the renewed edition
+  (owner direction, 2026-12-01). At `d085aca` the edition was rendered again;
+  its HTML `index.html` is byte-identical to the #35 render. Then
+  `bun run manuscript:pages`, `bun run test:manuscript` (65 tests) and
+  `bun run manuscript:verify` passed. `capture-manuscript.ts` passed all six
+  width/theme configurations with 344 captures, 896 focused-math and 896 blur
+  states, six rejecting negative controls and no page errors; its paint gate
+  checked 344 frames and 13,474 text rectangles with none missing.
+  `capture-manuscript-menus.ts` traversed 23 menu paths in each of the six
+  configurations, with 11 rejecting style controls and 234 captures.
+  `capture-manuscript-zoom.ts`, run under Xvfb, confirmed native 200% zoom
+  (layout width 1440 to 720, device-pixel ratio 1 to 2, outer width 1440, CSS
+  zoom 1) with 309 captures; its paint gate checked 224 frames with none
+  missing. The seven `test-reader-*` checks passed, and all 14 documented
+  negative-control options exited nonzero. The captures and manifests are
+  review evidence in the ignored `output/` directory; the repository tracks
+  none of them.
+- The reader text is set in Georgia, which the Linux camera host lacks. Under
+  the Liberation Serif fallback the four-line title control could not reject,
+  and that receipt was preserved as rejected evidence outside the repository.
+  The accepted run used Gelasio, the OFL metric-compatible Georgia
+  replacement, renamed locally to the Georgia family through a camera-only
+  `FONTCONFIG_FILE`.
+- Give Chrome a short per-run `TMPDIR` in the reader cameras and checks
+  (`scripts/chrome-temporary.ts`). Chrome binds its singleton socket beneath
+  `TMPDIR`, and a deep GitVault temporary directory exceeded the Unix socket
+  path limit, so Chrome aborted at launch. Profiles, captures and receipts keep
+  their GitVault locations. `scripts/paths.ts` and the receipt-bound dashboard
+  capture script are unchanged, so the research receipts stay current.
+- Run reader paint validation on `TEMPLATE_PYTHON`, as rendering does. It
+  previously always used the template checkout's `.venv`.
+- Restore `test-reader-failure.ts` after the `docs/manuscript` move: its
+  fixture now links `docs/`, which the producer reads before launching Chrome.
 - Renew the B1 and BT05 research receipts at the GNN `v5.4.0` pin under the
   owner's 2026-12-01 authorization, following the preservation-first sequence
   with byte-identical frozen protocol and case files. Every discrete result
