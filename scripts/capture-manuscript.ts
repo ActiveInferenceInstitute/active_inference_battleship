@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, expect, type Page } from "@playwright/test";
+import { chromeTemporary } from "./chrome-temporary";
 import { waitForReader } from "./manuscript-menus";
 import { externalEnvironment, projectRoot } from "./paths";
 import { inspectReadyFigures } from "./reader-images";
@@ -25,10 +26,11 @@ const expectedFigures = (
 const profile = await mkdtemp(join(env["TMPDIR"] ?? "", "manuscript-chrome-"));
 const output = join(projectRoot, "output/qa/html");
 await mkdir(output, { recursive: true });
+const browserTemporary = chromeTemporary(env);
 const context = await chromium.launchPersistentContext(profile, {
   channel: "chrome",
   headless: true,
-  env,
+  env: browserTemporary.env,
   viewport: { width: 1440, height: 1000 },
 });
 const captures: { path: string; sha256: string; width: number; theme: string; y: number }[] = [];
@@ -555,6 +557,7 @@ try {
   throw error;
 } finally {
   await context.close();
+  browserTemporary.remove();
   await writeFile(
     join(
       projectRoot,

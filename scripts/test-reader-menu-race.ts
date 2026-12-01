@@ -1,5 +1,6 @@
 import { mkdtemp, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { chromeTemporary } from "./chrome-temporary";
 import { checkClearSpeakPreferences } from "./manuscript-menus";
 import { externalEnvironment, projectRoot } from "./paths";
 
@@ -50,11 +51,16 @@ if (!expectedImages) throw new Error("Empty authored figure inventory");
 
 import { chromium } from "@playwright/test";
 
+const browserTemporary = chromeTemporary({
+  ...env,
+  TMPDIR: out,
+  XDG_CACHE_HOME: join(out, "chrome-cache"),
+});
 const context = await chromium.launchPersistentContext(join(out, "root-repro-profile"), {
   channel: "chrome",
   headless: true,
   viewport: { width: 390, height: 1000 },
-  env: { ...env, TMPDIR: out, XDG_CACHE_HOME: join(out, "chrome-cache") },
+  env: browserTemporary.env,
 });
 const log = {
   unprotected,
@@ -404,6 +410,7 @@ try {
 } finally {
   await writeFile(join(out, "results.json"), `${JSON.stringify(log, null, 2)}\n`);
   await context.close();
+  browserTemporary.remove();
   console.log(
     JSON.stringify({
       receipt: join(out, "results.json"),
