@@ -137,21 +137,27 @@ export async function captureReadingFrame(
   };
 }
 
+/** The paint validator runs on the render's interpreter: `TEMPLATE_PYTHON`, else the template's `.venv`. */
+export function paintValidatorPython(
+  env: Record<string, string | undefined> = process.env,
+): string {
+  const template = env["TEMPLATE_ROOT"] ?? join(vaultRoot(), "Username/docxology/Public/template");
+  return env["TEMPLATE_PYTHON"] ?? join(template, ".venv/bin/python");
+}
+
 export async function verifyReadingFrames(
   frames: Awaited<ReturnType<typeof captureReadingFrame>>[],
   name = "reader-paint",
 ) {
   const manifest = join(projectRoot, `output/${name}.json`);
   await writeFile(manifest, `${JSON.stringify(frames, null, 2)}\n`);
-  const template =
-    process.env["TEMPLATE_ROOT"] ?? join(vaultRoot(), "Username/docxology/Public/template");
   const child = Bun.spawn(
     [
       "uv",
       "run",
       "--no-project",
       "--python",
-      join(template, ".venv/bin/python"),
+      paintValidatorPython(),
       "python",
       "-B",
       "-m",
