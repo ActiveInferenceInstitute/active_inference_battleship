@@ -1,7 +1,28 @@
 # Changelog
 
-## Unreleased
+## 0.5.1 — 2026-12-01
 
+Software release with the GNN `v5.4.0` pin and the renewed B1/BT05 evidence.
+The published 0.5.0 manuscript edition and its Zenodo record
+(DOI 10.5281/zenodo.23676081) are unchanged; no new archive is created.
+
+- Set the software version to 0.5.1 in `package.json`, `project.json` and
+  `CITATION.cff`. The dashboard footer and Guide and the CLI `--help` and
+  `--version` read it from `project.json`. The new `project.json` field
+  `manuscriptVersion` (0.5.0) names the manuscript edition. Rendering now checks
+  `docs/manuscript/config.yaml` against that field, so the edition text is
+  unchanged. The README, package guide and release landing pages name the
+  v0.5.1 software release and the v0.5.0 manuscript release, and the release
+  plan lists the commands that build the software assets.
+- Renew the B1 and BT05 receipts at this release source, because `package.json`
+  is a bound research input. The run repeated the preservation-first sequence
+  of the earlier 2026-12-01 renewal with byte-identical frozen protocol and case
+  files. All 128 B1 cases, the summaries and analytic values, and all 1,280
+  BT05 searches are identical to the superseded receipts; `summary.csv` and
+  `comparisons.csv` are byte-identical. Only the `package.json` digest, the
+  timestamps and the digests that chain them changed. The superseded receipts
+  remain at `d30e389`.
+- Point the README lecture video link at the asset's published name.
 - Run the HTML reader cameras and reader checks against the renewed edition
   (owner direction, 2026-12-01). At `d085aca` the edition was rendered again;
   its HTML `index.html` is byte-identical to the #35 render. Then
