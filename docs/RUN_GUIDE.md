@@ -110,8 +110,9 @@ runtime choice, not a successful test of every runtime or a silent fallback.
 
 No successful engine work is repeated for documentation. Full package/build,
 browser/native-page acceptance and fresh scientific receipt renewal are not
-implied. B1/BT05 remains with the release owner; generated timings and historical
-receipts are preserved rather than regenerated to appear current.
+implied. Generated timings and historical receipts are preserved rather than
+regenerated to appear current. The owner-authorized B1/BT05 renewal of
+2026-12-01 is recorded separately in the [changelog](../CHANGELOG.md).
 
 
 ## Measured observations

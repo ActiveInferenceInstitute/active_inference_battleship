@@ -422,6 +422,13 @@ def _render(output: Path, input_before: dict[str, str], template: Path,
     if not bibliography_entries or len({entry["id"] for entry in bibliography_entries}) != len(bibliography_entries):
         raise ValueError("Empty or duplicate bibliography entries")
     output.mkdir(parents=True, exist_ok=True)
+    # The source preamble's frontmatter input and the template's cover image are
+    # addressed from output/pdf as ../../docs/manuscript. Staging compiles under a
+    # private workspace, so give that workspace the same validated sources.
+    staged_sources = output.parent/"docs/manuscript"
+    staged_sources.mkdir(parents=True)
+    shutil.copy2(manuscript/"frontmatter.tex", staged_sources/"frontmatter.tex")
+    shutil.copytree(manuscript/"figures", staged_sources/"figures")
     (output/"bibliography.json").write_text(bibliography.stdout)
     authored_sources = sources
     sources = hydrate_sources(authored_sources, variables, output/"manuscript")
@@ -461,7 +468,7 @@ def _render(output: Path, input_before: dict[str, str], template: Path,
     frontmatter = "---\n"+yaml.safe_dump({"title":metadata["title"], "author":"Daniel Ari Friedman — Active Inference Institute", "lang":metadata["language"]},sort_keys=False)+"---\n\n"
     combined.write_text(frontmatter+"\n\n".join(p.read_text() for p in sources))
     args = combined_pandoc_args([manuscript, output/"figures", output],
-                               [docs/manuscript/"references.bib"], edition="DOCX")
+                               [manuscript/"references.bib"], edition="DOCX")
     from research.docx_reference import write_reference
     reference = output/"docx/reference.docx"
     write_reference(reference)

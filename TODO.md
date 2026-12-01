@@ -26,29 +26,11 @@ Current gate measurements belong in the
       Python GNN bridge, or the upstream parser pipeline. The default fast gate
       produces no coverage. Do not quote one coverage number as a whole-repository
       gate (`docs/validation/VERIFICATION.md`).
-- [ ] The research and strategy custody records bind the compiled model's bytes, so
-      the GNN pin cutover to `v5.1.0` (`674a436`, #17) left
-      `research/generated/results.json`,
-      `research/generated/strategy-study/pilot.json` and `preexecution.json` stale.
-      Measured on `674a436`: `bun run test:manuscript` fails 9 of 52 tests (4
-      failures, 5 errors), reporting `Stale research input: src/generated/model.json`
-      and, from the strategy arm,
-      `Changed strategy input: src/generated/model.json`. The model parameters did
-      not change — the diff in
-      `src/generated/model.json` across the cutover is `source.upstreamCommit` plus
-      the parser-closure digests — but a receipt is bound to the bytes, not the
-      numbers. Renewal belongs to the release/publication owner: preserve the
-      shipped receipts and use the independent-copy archival sequence in
-      [`research/README.md`](research/README.md), retaining exact frozen protocol
-      and case bytes before explicit `pilot` then `run`. Do not delete receipts
-      from this lane or regenerate science to make engineering checks green.
-      Current bounded custody/parser/launcher/render-rejection tests passed;
-      they do not resolve B1/BT05 or accept new manuscript editions.
 - [ ] No `gate` arm runs `bun run test:manuscript`: `all` in
       [`scripts/run.ts`](scripts/run.ts) is lint, types, docs, `test:full`, and
       `build`, while `test:full` is `package` plus `bun test tests --coverage` over
-      TypeScript only. The stale-receipt failures above therefore coexist with a
-      green local and hosted gate. Decide whether manuscript acceptance becomes a
+      TypeScript only, so manuscript failures can coexist with a green local and
+      hosted gate. Decide whether manuscript acceptance becomes a
       gate arm or a named release step before the next publication. Owner: the
       maintainer who owns `scripts/run.ts` and the release checklist.
 
