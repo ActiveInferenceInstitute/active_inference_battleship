@@ -69,6 +69,7 @@ The HTML reader cameras are a further separate workflow. Serve `output/web` on
 `scripts/test-reader-*.ts` checks. Their screenshots and manifests are written to
 the ignored `output/` directory and are review evidence, not committed files.
 Chrome receives a short per-run temporary directory so that its singleton socket
-path fits the Unix limit; everything else stays on GitVault. The historical default LibreOffice location is not currently installed
+path fits the Unix limit; everything else stays on GitVault. Their paint validator
+(`research.capture_pixels`) runs on the same `TEMPLATE_PYTHON` as rendering. The historical default LibreOffice location is not currently installed
 on the working machine. See the [manuscript publication guide](../publication/MANUSCRIPT.md) for
 tool requirements, variable/snapshot custody, and historical verification limits.
