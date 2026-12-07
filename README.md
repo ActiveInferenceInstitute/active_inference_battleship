@@ -99,6 +99,8 @@ The canonical [`models/gnn.pin.json`](models/gnn.pin.json) uses schema `gnn-impo
 
 The workflow defines `bun run gate all` for pushes to `main` and pull requests in job `model-check`, displayed as `gnn conformance (pinned)`. It uses commit-pinned Bun and uv setup actions and installs dependencies once. The job provisions a vault-shaped root, the pinned upstream revision, and managed Python with both Python prefixes inside the vault. An unresolved pin, moved tag, or stale compiled model fails the job. See the [GNN CI pointer](.github/GNN.md).
 
+Hosted GitHub Actions is currently unavailable for the ActiveInferenceInstitute organization (billing lock), so this workflow does not run. The evidence for a change is the local gate on the exact commit: `VAULT_ROOT=<ancestor> bun run gate all` (see the [run guide](docs/RUN_GUIDE.md)).
+
 For a production build:
 
 ```sh

@@ -2,7 +2,10 @@ name: Repository gate
 
 # One job, one frozen Bun installation, and one gate plan. scripts/run.ts owns
 # every command and deduplicates shared prerequisites (notably pinned GNN).
-# Hosted Actions may be billing-blocked; only actual local receipts certify a run.
+# Hosted GitHub Actions is currently unavailable for the organization (billing
+# lock), so this workflow does not run; the evidence for a change is the local
+# gate on the exact commit: `VAULT_ROOT=<ancestor> bun run gate all`.
+# The workflow is kept so it runs unchanged once hosted Actions returns.
 on:
   push:
     branches: [main]
