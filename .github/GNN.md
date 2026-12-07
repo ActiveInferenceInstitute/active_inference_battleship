@@ -12,9 +12,9 @@ job does not run. The evidence is the same gate run locally on the exact commit:
 `VAULT_ROOT=<ancestor> bun run gate all` (see the [run guide](../docs/RUN_GUIDE.md)).
 
 The canonical [`models/gnn.pin.json`](../models/gnn.pin.json) has schema
-`gnn-importer-pin/v1`, recorded `2026-11-30`, and pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.4.0`
-(`e2bba8ae2bb5c656558a59cfa5927229f3f4e436`).
+`gnn-importer-pin/v1`, recorded `2026-12-06`, and pins
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
+(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`).
 
 ## Reader arm
 
