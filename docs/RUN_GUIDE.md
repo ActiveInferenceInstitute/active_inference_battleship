@@ -65,10 +65,11 @@ Do not run this online setup producer inside an offline gate or infer network
 or shared-runtime installation authority from this command.
 
 The workflow uses its pinned `setup-bun`, `setup-node` and `setup-uv` actions;
-it does **not** use the organization `setup-python-uv` composite action. Preserve
-historical hosted billing refusals, but observe current hosted execution on its
-exact head: queued or running jobs are not passes, and a local subset does not
-replace required hosted checks. See [the GNN pointer](../.github/GNN.md) and
+it does **not** use the organization `setup-python-uv` composite action. Hosted
+GitHub Actions is currently unavailable for the organization (billing lock), so
+the workflow does not run. Until it returns, the evidence for a change is
+`VAULT_ROOT=<ancestor> bun run gate all` run locally on the exact commit; a
+local subset is not that evidence. See [the GNN pointer](../.github/GNN.md) and
 [GNN specification](architecture/GNN_SPECIFICATION.md).
 
 ## Interpreter prerequisites on this host
