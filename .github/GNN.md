@@ -7,6 +7,10 @@ production build. Dependencies and tooling are set up once. The workflow uses
 commit-pinned `oven-sh/setup-bun` and `astral-sh/setup-uv`, not an organization
 composite Python/uv action.
 
+Hosted GitHub Actions is currently unavailable for the organization (billing lock), so the
+job does not run. The evidence is the same gate run locally on the exact commit:
+`VAULT_ROOT=<ancestor> bun run gate all` (see the [run guide](../docs/RUN_GUIDE.md)).
+
 The canonical [`models/gnn.pin.json`](../models/gnn.pin.json) has schema
 `gnn-importer-pin/v1`, recorded `2026-11-30`, and pins
 `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.4.0`
