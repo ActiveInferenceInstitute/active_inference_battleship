@@ -38,6 +38,7 @@ historical suite counts as current measurements.
 | `browser-receipts.test.ts`                                  | Browser receipt contract.                           |
 | `chrome-temporary.test.ts`                                  | Chrome's per-run temporary directory selection.     |
 | `reader-paint.test.ts`                                      | Reader paint validator interpreter selection.       |
+| `paths.test.ts`                                             | `VAULT_ROOT` override and vault-root containment.   |
 | `fixtures/`                                                 | Small deterministic fixtures.                       |
 
 Do not weaken strict schemas or replay validation to pass a test. See

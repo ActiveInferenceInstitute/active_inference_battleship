@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- `scripts/paths.ts` honors `VAULT_ROOT`, as the README and CI already set it.
+  When set, it must be an existing ancestor of the project; otherwise the
+  nearest ancestor holding `vault.toml` and `Username/` is used as before. The
+  gate and task scripts can now run from a checkout outside the GitVault layout
+  without creating marker files. `tests/paths.test.ts` covers the override.
+
 ## 0.5.1 — 2026-12-01
 
 Software release with the GNN `v5.4.0` pin and the renewed B1/BT05 evidence.
