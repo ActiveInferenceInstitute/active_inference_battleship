@@ -11,6 +11,10 @@ import {
 import { externalEnvironment, gnnPython, projectRoot, vaultRoot } from "../scripts/paths";
 import { modelDefaults } from "../src/model/schema";
 import { model } from "./fixtures";
+import { slow } from "./timeout";
+
+const timeout30s = slow(30_000);
+const timeout60s = slow(60_000);
 
 let suiteRoot: string;
 let python: string;
@@ -56,7 +60,7 @@ beforeAll(async () => {
   await mkdir(join(parser, ".."), { recursive: true });
   await writeFile(parser, 'raise RuntimeError("mutable provider parser must never execute")\n');
   fixture = await materializePinned(join(suiteRoot, "pinned"), provider);
-}, 60_000);
+}, timeout60s);
 
 afterAll(async () => {
   if (suiteRoot) await rm(suiteRoot, { recursive: true, force: true });
@@ -95,21 +99,25 @@ async function parse(source: string) {
   return JSON.parse(text);
 }
 
-test("rejects unsupported time and duplicate-variable declarations from the real upstream parser", async () => {
-  const source = await Bun.file(join(projectRoot, "models/battleship.gnn.md")).text();
-  const root = await mkdtemp(join(suiteRoot, "gnn-rejections-"));
-  for (const [name, content] of [
-    ["horizon", source.replace("ModelTimeHorizon=1", "ModelTimeHorizon=2")],
-    ["continuous", source.replace("DiscreteTime", "ContinuousTime")],
-    ["duplicate", source.replace("s[4096,type=float]", "s[999,type=float]\ns[4096,type=float]")],
-  ]) {
-    if (!name || !content) throw new Error("Missing GNN rejection fixture");
-    const path = join(root, `${name}.md`);
-    await Bun.write(path, content);
-    const raw = await parse(path);
-    expect(() => validateContract(raw)).toThrow();
-  }
-}, 30_000);
+test(
+  "rejects unsupported time and duplicate-variable declarations from the real upstream parser",
+  async () => {
+    const source = await Bun.file(join(projectRoot, "models/battleship.gnn.md")).text();
+    const root = await mkdtemp(join(suiteRoot, "gnn-rejections-"));
+    for (const [name, content] of [
+      ["horizon", source.replace("ModelTimeHorizon=1", "ModelTimeHorizon=2")],
+      ["continuous", source.replace("DiscreteTime", "ContinuousTime")],
+      ["duplicate", source.replace("s[4096,type=float]", "s[999,type=float]\ns[4096,type=float]")],
+    ]) {
+      if (!name || !content) throw new Error("Missing GNN rejection fixture");
+      const path = join(root, `${name}.md`);
+      await Bun.write(path, content);
+      const raw = await parse(path);
+      expect(() => validateContract(raw)).toThrow();
+    }
+  },
+  timeout30s,
+);
 
 test("imports the actual upstream parser and binds executable model defaults", async () => {
   const raw = await parse("models/battleship.gnn.md");
@@ -130,17 +138,21 @@ test("binds the compiled artifact to the revision the pinned fetch names", async
   const transport = await pinTransport();
   expect(transport.commit).toBe(model.source.upstreamCommit);
 });
-test("parses pinned objects despite incompatible provider working-tree bytes", async () => {
-  const relative = "src/gnn/parsers/markdown_parser.py";
-  expect(await readFile(join(provider, relative), "utf8")).toContain("must never execute");
-  expect((await readFile(join(fixture.source, relative), "utf8")).trim()).toBe(
-    await git("-C", provider, "show", `${fixture.revision}:${relative}`),
-  );
-  expect(fixture.revision).toBe(fixture.transport.commit);
-  expect(validateContract(await parse("models/battleship.gnn.md")).parameters).toEqual(
-    model.parameters,
-  );
-}, 30_000);
+test(
+  "parses pinned objects despite incompatible provider working-tree bytes",
+  async () => {
+    const relative = "src/gnn/parsers/markdown_parser.py";
+    expect(await readFile(join(provider, relative), "utf8")).toContain("must never execute");
+    expect((await readFile(join(fixture.source, relative), "utf8")).trim()).toBe(
+      await git("-C", provider, "show", `${fixture.revision}:${relative}`),
+    );
+    expect(fixture.revision).toBe(fixture.transport.commit);
+    expect(validateContract(await parse("models/battleship.gnn.md")).parameters).toEqual(
+      model.parameters,
+    );
+  },
+  timeout30s,
+);
 test("refuses a pin that cannot name the fetch, leaving the verdict to the reader", async () => {
   const root = await mkdtemp(join(suiteRoot, "gnn-transport-"));
   try {
