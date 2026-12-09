@@ -27,6 +27,11 @@ separate. See the [run guide](../docs/RUN_GUIDE.md) and
 [generated gate timings](../docs/_generated/gate-timings.md); do not carry forward
 historical suite counts as current measurements.
 
+The slow subprocess tests (`research-custody`, `manuscript-launchers`, `model`) have
+fixed per-test timeouts of 30–60 s. On a loaded host set
+`BATTLESHIP_TEST_TIMEOUT_SCALE` (a number ≥ 1, default 1) to multiply them, for
+example `BATTLESHIP_TEST_TIMEOUT_SCALE=4 bun run gate`; values below 1 are refused.
+
 ## What is here
 
 | Path                                                        | Purpose                                             |
@@ -39,6 +44,7 @@ historical suite counts as current measurements.
 | `chrome-temporary.test.ts`                                  | Chrome's per-run temporary directory selection.     |
 | `reader-paint.test.ts`                                      | Reader paint validator interpreter selection.       |
 | `paths.test.ts`                                             | `VAULT_ROOT` override and vault-root containment.   |
+| `timeout.ts`, `timeout.test.ts`                             | `BATTLESHIP_TEST_TIMEOUT_SCALE` for slow tests.     |
 | `fixtures/`                                                 | Small deterministic fixtures.                       |
 
 Do not weaken strict schemas or replay validation to pass a test. See
