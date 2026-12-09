@@ -1,9 +1,9 @@
 {
-  "version": "0.5.0",
-  "sourceCommit": "8437415516c8e4cec67a218ad34a3489b3284137",
+  "version": "0.5.1",
+  "sourceCommit": "180b92593b3d364a2a1a519a837069faaa40c2da",
   "repository": "https://github.com/ActiveInferenceInstitute/active_inference_battleship",
   "doi": "10.5281/zenodo.23676081",
   "manuscript": "paper/",
-  "release": "https://github.com/ActiveInferenceInstitute/active_inference_battleship/releases/tag/v0.5.0",
+  "release": "https://github.com/ActiveInferenceInstitute/active_inference_battleship/releases/tag/v0.5.1",
   "lecture": "https://github.com/ActiveInferenceInstitute/active_inference_battleship/releases/download/v0.5.0/Active_Inference_Battleship.mp4"
 }
