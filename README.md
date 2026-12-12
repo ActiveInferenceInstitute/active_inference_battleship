@@ -228,6 +228,6 @@ The paired-study manuscript separates completion, early hits, and label discrimi
 
 This repository carries a committed [`.aii/`](.aii/README.md) sidecar with curated
 InstituteOS metadata (`aii-sidecar/v1`): category, maturity, ecosystem relations,
-key artifacts, provenance, and portable tasks. It is read by
-[InstituteOS](https://github.com/ActiveInferenceInstitute/InstituteOS) tooling and
-does not affect the project's build or runtime.
+key artifacts, provenance, and portable tasks. The [integration guide](.aii/docs/INTEGRATION.md)
+explains how InstituteOS reads the sidecar. It does not affect the project's
+build or runtime.
