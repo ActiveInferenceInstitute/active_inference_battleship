@@ -46,7 +46,7 @@
 | `CITATION.cff` | `citation` | Machine-readable citation metadata. |
 | `tests` | `test` | Test suite. |
 | `docs` | `doc` | Documentation tree. |
-| `manuscript` | `publication` | Manuscript sources and artifacts. |
+| `docs/manuscript` | `publication` | Manuscript sources and artifacts. |
 | `research` | `doc` | Scholarship dossiers, frozen protocol, and the reproducible strategy study. |
 | `CHANGELOG.md` | `doc` | Changelog. |
 
