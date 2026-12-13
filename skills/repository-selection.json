@@ -1,0 +1,40 @@
+{
+  "schema": "aii-host-skill-bundle/v1",
+  "host_repository": "ActiveInferenceInstitute/active_inference_battleship",
+  "host_baseline": "954b3857576965335770b13d33ba29ea58d830a8",
+  "skills_source": {
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
+  },
+  "selected_ids": [
+    "aii-discrete-perception",
+    "aii-reproduce-artifact",
+    "aii-trace-research-claim"
+  ],
+  "selection": {
+    "repository": "ActiveInferenceInstitute/active_inference_battleship",
+    "revision": "21128179912a7d7c8718a51e42c582c5833bd18d",
+    "url": "https://github.com/ActiveInferenceInstitute/active_inference_battleship/blob/21128179912a7d7c8718a51e42c582c5833bd18d/docs/RUN_GUIDE.md",
+    "direct_skills": [
+      "aii-discrete-perception",
+      "aii-reproduce-artifact"
+    ],
+    "prerequisite_skills": [
+      "aii-trace-research-claim"
+    ],
+    "routes": [
+      {
+        "route_id": "repo-1431251537",
+        "revision": "21128179912a7d7c8718a51e42c582c5833bd18d",
+        "url": "https://github.com/ActiveInferenceInstitute/active_inference_battleship/blob/21128179912a7d7c8718a51e42c582c5833bd18d/docs/RUN_GUIDE.md",
+        "runtime": null,
+        "skills": [
+          "aii-discrete-perception",
+          "aii-reproduce-artifact"
+        ],
+        "qualification": "reference",
+        "run_ids": []
+      }
+    ]
+  }
+}
