@@ -14,14 +14,27 @@ import { slow } from "./timeout";
 const timeout30s = slow(30_000);
 const timeout60s = slow(60_000);
 
-async function fixture(study: "descriptive" | "strategy" = "descriptive") {
+async function createFixtureDirectory() {
   const temporary = externalEnvironment()["TMPDIR"] as string;
   await mkdir(temporary, { recursive: true });
-  const root = await mkdtemp(join(temporary, "research-custody-fixture-"));
+  return mkdtemp(join(temporary, "research-custody-fixture-"));
+}
+
+async function fixture(study: "descriptive" | "strategy" = "descriptive") {
+  const root = await createFixtureDirectory();
   try {
-    for (const name of await researchInputPaths(projectRoot, study)) {
-      await mkdir(dirname(join(root, name)), { recursive: true });
-      await copyFile(join(projectRoot, name), join(root, name));
+    const names = await researchInputPaths(projectRoot, study);
+    const directories = new Set(names.map((name) => dirname(join(root, name))));
+    for (const directory of directories) await mkdir(directory, { recursive: true });
+    const batchSize = 4;
+    for (let offset = 0; offset < names.length; offset += batchSize) {
+      const batch = names.slice(offset, offset + batchSize);
+      // Let the whole batch settle before cleanup if a copy fails.
+      const results = await Promise.allSettled(
+        batch.map((name) => copyFile(join(projectRoot, name), join(root, name))),
+      );
+      const failure = results.find((result) => result.status === "rejected");
+      if (failure) throw failure.reason;
     }
     return root;
   } catch (error) {
@@ -151,7 +164,7 @@ test(
 );
 
 test("strategy publication admission preserves every existing receipt byte", async () => {
-  const root = await fixture();
+  const root = await createFixtureDirectory();
   try {
     const names = ["pilot.json", "preexecution.json", "results.json"].map(
       (name) => `research/generated/strategy-study/${name}`,
