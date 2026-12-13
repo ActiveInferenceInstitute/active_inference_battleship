@@ -80,3 +80,10 @@ Folder-level guides live beside the content they describe: [src](../src/README.m
 [manuscript](manuscript/README.md), [research](../research/README.md), and the
 [.aii sidecar](../.aii/README.md). Open work is tracked in the top-level
 [TODO.md](../TODO.md); per-change history is in [CHANGELOG.md](../CHANGELOG.md).
+
+## How does one observation change the next choice?
+
+Trace a hit or miss from the [model description](manuscript/02_model.md) into the
+[software protocol](manuscript/03_software_and_protocol.md). Keep the belief map
+separate from the ranking of available actions. A tempting cell may have high expected
+information even when another cell has higher occupancy probability.
