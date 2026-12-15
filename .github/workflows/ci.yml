@@ -50,9 +50,11 @@ jobs:
           VAULT=$(cd "$GITHUB_WORKSPACE/../.." && pwd)
           touch "$VAULT/vault.toml"
           mkdir -p "$VAULT/Username/ActiveInferenceInstitute/Public"
-          echo "VAULT_ROOT=$VAULT" >> "$GITHUB_ENV"
-          echo "TMPDIR=$VAULT/Local/cache/active-inference-battleship/tmp" >> "$GITHUB_ENV"
-          echo "BUN_INSTALL_CACHE_DIR=$VAULT/Local/cache/active-inference-battleship/bun" >> "$GITHUB_ENV"
+          {
+            echo "VAULT_ROOT=$VAULT"
+            echo "TMPDIR=$VAULT/Local/cache/active-inference-battleship/tmp"
+            echo "BUN_INSTALL_CACHE_DIR=$VAULT/Local/cache/active-inference-battleship/bun"
+          } >> "$GITHUB_ENV"
           mkdir -p "$VAULT/Local/cache/active-inference-battleship/tmp"
 
       - name: Install locked tooling and prepare the offline consumer cache
