@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/active_inference_battleship",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "package.json",
+    "scripts/run.ts",
+    ".github/workflows/ci.yml"
+  ],
+  "rationale": "The calendar label identifies the research application source alongside its private Bun package version and published game-study release."
+}
