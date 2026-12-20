@@ -24,18 +24,15 @@ so current `main` renders. The
 [v0.5.0 release](https://github.com/ActiveInferenceInstitute/active_inference_battleship/releases/tag/v0.5.0)
 contains the published editions; that pin update created no new edition.
 
-Set `VAULT_ROOT` to the mounted GitVault ancestor of the project checkout.
+Select the template checkout and an existing compatible interpreter.
 
 ```sh
-: "${VAULT_ROOT:?Set VAULT_ROOT to the mounted GitVault root}"
-export TEMPLATE_ROOT="${VAULT_ROOT}/Username/docxology/Public/template"
-export TEMPLATE_PYTHON="${VAULT_ROOT}/Local/cache/active-inference-battleship/template-python/bin/python"
+export TEMPLATE_ROOT=/path/to/template
+export TEMPLATE_PYTHON=/path/to/render-environment/bin/python
 bun run manuscript:render
 ```
 
-Use an existing compatible interpreter whose environment **and base Python** reside
-on GitVault; the example selects the dedicated prepared local environment, not an
-environment installed by this command. Without `TEMPLATE_PYTHON`, the wrapper uses
+Without `TEMPLATE_PYTHON`, the wrapper uses
 `TEMPLATE_ROOT/.venv/bin/python`.
 
 The only render entry point is `scripts/manuscript.ts` → `research.manuscript`.
@@ -69,7 +66,7 @@ The HTML reader cameras are a further separate workflow. Serve `output/web` on
 `scripts/test-reader-*.ts` checks. Their screenshots and manifests are written to
 the ignored `output/` directory and are review evidence, not committed files.
 Chrome receives a short per-run temporary directory so that its singleton socket
-path fits the Unix limit; everything else stays on GitVault. Their paint validator
+path fits the Unix limit; everything else stays on external storage. Their paint validator
 (`research.capture_pixels`) runs on the same `TEMPLATE_PYTHON` as rendering. The
 reader text is set in Georgia; on a host without it, provide Georgia or a
 metric-compatible substitute first (see the

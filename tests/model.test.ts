@@ -8,7 +8,7 @@ import {
   pinnedRevision,
   pinTransport,
 } from "../scripts/gnn-source";
-import { externalEnvironment, gnnPython, projectRoot, vaultRoot } from "../scripts/paths";
+import { externalEnvironment, gnnPython, projectRoot } from "../scripts/paths";
 import { modelDefaults } from "../src/model/schema";
 import { model } from "./fixtures";
 import { slow } from "./timeout";
@@ -85,8 +85,6 @@ async function parse(source: string) {
       source,
       "--repo",
       projectRoot,
-      "--vault",
-      vaultRoot(),
     ],
     { cwd: projectRoot, env: externalEnvironment(), stdout: "pipe", stderr: "pipe" },
   );

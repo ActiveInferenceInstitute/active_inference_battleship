@@ -43,7 +43,7 @@ example `BATTLESHIP_TEST_TIMEOUT_SCALE=4 bun run gate`; values below 1 are refus
 | `browser-receipts.test.ts`                                  | Browser receipt contract.                           |
 | `chrome-temporary.test.ts`                                  | Chrome's per-run temporary directory selection.     |
 | `reader-paint.test.ts`                                      | Reader paint validator interpreter selection.       |
-| `paths.test.ts`                                             | `VAULT_ROOT` override and vault-root containment.   |
+| `paths.test.ts`                                             | `BATTLESHIP_CACHE` and source isolation.            |
 | `timeout.ts`, `timeout.test.ts`                             | `BATTLESHIP_TEST_TIMEOUT_SCALE` for slow tests.     |
 | `fixtures/`                                                 | Small deterministic fixtures.                       |
 

@@ -16,7 +16,7 @@ Decision lab adds six diagnostic maps; numerical A/C/G/E/policy explanations; hy
 
 - `bun run check`: **60 passed**, 528 assertions; lint, strict TypeScript, actual upstream GNN parser/freshness and production build passed. The seven imported core modules have 100% line/function coverage; imported aggregate line coverage is 99.35%. These are not UI or upstream coverage claims.
 - Production browser receipt (local artifact: `../test-results/results.json`): **27 expected passes**, zero skipped, unexpected or flaky, 98.106 seconds. Both themes, all four views, phone/desktop/wide layouts, maps, controls, keyboard operation, sandbox/replay isolation, apply/discard, offline navigation, workers, cancellation, errors and terminal games are covered.
-- Four real numerical/game mutants failed their assertions with exit 1. Retained receipt: GitVault `Local/cache/active-inference-battleship/tmp/negative-controls-4rh6oB/results.json`. The numerical source remains identical.
+- Four real numerical/game mutants failed their assertions with exit 1. Retained receipt: `Local/cache/active-inference-battleship/tmp/negative-controls-4rh6oB/results.json`. The numerical source remains identical.
 - Performance receipt (local artifact: `../.cache/performance/2026-10-22T22-59-11.541Z/summary.json`): three mobile and three desktop runs scored 100 in all four Lighthouse categories. This measures default Play on loopback.
 - Each independent reviewer directly opened **all 521 manifest images**. Each freshly measured **144 history figures** across all three plots, 1/3/4/10 shots, both actors/themes, phone/desktop and real Chrome 200% page zoom. Minimum endpoint inset was **9.59375 CSS px**, maximum center error **0.03174 px**. Removing the gutter reproduced **6.234375 px overflow**, then restoring it passed. Native locator-capture failures were retained and excluded; raw Chrome captures supplied the visual proof.
 - A4 freshly passed 24 axe configurations, worker cancellation, replay preservation, offline and settings flows, and a real timeout/retry after **30,109 ms**. The root's retained current timeout was 30,171 ms. Browser `messageerror` injection remains outside the evidence.
@@ -31,13 +31,13 @@ The frozen packet binds **59 source files**, **521 PNGs** (520 application plus 
 | Full reviewed inputs (local artifact: `../.cache/review-input-r4.json`) | `4d033d063a78c1d1abcd751ed61675c4b1e51abebc4c1a9acfd9530abc415f6d` |
 | GNN specification | `a425a3f6b0bdc8cb28a165f92c27c6ea329d3e48d2ea3f16136a93fbb447c91c` |
 
-The full frozen source/evidence archive is GitVault `Local/artifacts/active-inference-battleship-lab-review-r4-20261022.tgz`. Earlier red and green packets are preserved as recorded in the validation receipt.
+The full frozen source/evidence archive is `Local/artifacts/active-inference-battleship-lab-review-r4-20261022.tgz`. Earlier red and green packets are preserved as recorded in the validation receipt.
 
 ## Independent checklist
 
-Reviewer **A**: terminal receipt (local artifact: `/Volumes/GitVault/Local/cache/active-inference-battleship/audit-a-r4-codex-20261022/review-result.json`), fresh browser checks (local artifact: `/Volumes/GitVault/Local/cache/active-inference-battleship/audit-a-r4-codex-20261022/browser-results.json`), final custody (local artifact: `/Volumes/GitVault/Local/cache/active-inference-battleship/audit-a-r4-codex-20261022/after.json`). In A's proof column, **M** is a zero-based current capture-manifest index; **B** is a checks-array index in A's fresh browser receipt.
+Reviewer **A**: terminal receipt (local artifact: `Local/cache/active-inference-battleship/audit-a-r4-codex-20261022/review-result.json`), fresh browser checks (local artifact: `Local/cache/active-inference-battleship/audit-a-r4-codex-20261022/browser-results.json`), final custody (local artifact: `Local/cache/active-inference-battleship/audit-a-r4-codex-20261022/after.json`). In A's proof column, **M** is a zero-based current capture-manifest index; **B** is a checks-array index in A's fresh browser receipt.
 
-Reviewer **B**: complete review (local artifact: `/Volumes/GitVault/Local/cache/active-inference-battleship/audit-b-r4-20261022/final-review.md`), machine receipt (local artifact: `/Volumes/GitVault/Local/cache/active-inference-battleship/audit-b-r4-20261022/final-review.json`), final custody (local artifact: `/Volumes/GitVault/Local/cache/active-inference-battleship/audit-b-r4-20261022/after.json`). In B's proof column, **#** is a one-based current capture-manifest index. Source locators follow each review's relative UI/style paths.
+Reviewer **B**: complete review (local artifact: `Local/cache/active-inference-battleship/audit-b-r4-20261022/final-review.md`), machine receipt (local artifact: `Local/cache/active-inference-battleship/audit-b-r4-20261022/final-review.json`), final custody (local artifact: `Local/cache/active-inference-battleship/audit-b-r4-20261022/after.json`). In B's proof column, **#** is a one-based current capture-manifest index. Source locators follow each review's relative UI/style paths.
 
 | Item | Result | Located proof | Reviewer |
 | --- | --- | --- | --- |

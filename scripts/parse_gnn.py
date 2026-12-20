@@ -24,16 +24,6 @@ JOB_KEY = "model-check"
 JOB_NAME = "gnn conformance (pinned)"
 
 
-def _require_vault(source: Path, repo: Path, vault: Path) -> None:
-    """Refuse interpreters or sources that do not resolve on GitVault."""
-    for prefix in (sys.prefix, sys.base_prefix):
-        if not Path(prefix).resolve().is_relative_to(vault):
-            raise RuntimeError(f"Python prefix is outside GitVault: {prefix}")
-    for label, path in (("GNN source", source), ("importer checkout", repo)):
-        if not path.is_relative_to(vault):
-            raise RuntimeError(f"{label} must resolve on GitVault: {path}")
-
-
 def _check(source: Path, repo: Path) -> None:
     """Run the pinned reader's own pin, pointer and specification check."""
     result = subprocess.run(
@@ -105,8 +95,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path,
                         help="materialized pinned revision root, containing src/gnn")
-    parser.add_argument("--vault", required=True, type=Path,
-                        help="GitVault root every Python prefix must resolve under")
     parser.add_argument("--repo", type=Path, default=Path.cwd(),
                         help="importer checkout the reader validates")
     parser.add_argument("--specification", type=Path,
@@ -116,7 +104,8 @@ def main() -> None:
     args = parser.parse_args()
     source = args.source.resolve()
     repo = args.repo.resolve()
-    _require_vault(source, repo, args.vault.resolve())
+    if not (source / "src/gnn").is_dir() or not (repo / "models/gnn.pin.json").is_file():
+        parser.error("Provide the pinned GNN sources and the importer checkout")
     if args.variables:
         _variables(source, repo)
         return

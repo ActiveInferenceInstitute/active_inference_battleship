@@ -36,7 +36,7 @@ The R2 source (local artifact: `../.cache/cover-review-r2/source-manifest.json`)
 | Capture | `223710b6c25a7454793a46b4d3780778b03098cfda588b5d290aacc269b439b8` |
 | Input | `cdbe15fa3f13881b6ec08828d4805d475453ec043b612b48675513a7a4c53b7a` |
 
-Independent R1 reports are retained under GitVault's `Local/cache/active-inference-battleship/`:
+Independent R1 reports are retained under the original run directory's `Local/cache/active-inference-battleship/`:
 
 - `cover-a-r1-20261025/REPORT.md`, SHA-256 `8ed79fc30e04f4c0af8eddc9a52c7b49d5a26b91e2d5871f7ffff151376066f8`.
 - `cover-b-r1-20261025/REPORT-v2.md`, SHA-256 `ed319d784b9c2874e6e49268ccee1f25ba6d952aee21c43773f800b6e7e39462`.

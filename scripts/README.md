@@ -19,7 +19,7 @@ and [`../research/`](../research/README.md); domain logic stays in those modules
 | `capture-*.ts`                                   | Dashboard/manuscript screenshot capture for figures.                                                                                                                                                                |
 | `test-reader-*.ts`                               | Reader loading, failure, cascade, table, image, and native-lifecycle checks.                                                                                                                                        |
 | `chrome-temporary.ts`                            | Short per-run Chrome TMPDIR for the reader cameras and checks, sized to fit the singleton socket path.                                                                                                              |
-| `paths.ts`, `declarations.ts`                    | GitVault path resolution and package declarations.                                                                                                                                                                  |
+| `paths.ts`, `declarations.ts`                    | Cache path resolution and package declarations.                                                                                                                                                                     |
 
 ## Examples
 
@@ -39,6 +39,5 @@ negative-control, performance, and manuscript tasks remain explicit.
 See the [run guide](../docs/RUN_GUIDE.md) for prerequisites and aliases, and the
 [generated gate timings](../docs/_generated/gate-timings.md) for measurements.
 
-`scripts/paths.ts` resolves the GitVault root by walking up for `vault.toml` and
-`Username`; the GNN parser refuses a Python whose prefixes are outside that root. See
+`scripts/paths.ts` selects task storage and the GNN interpreter. See
 [`../docs/validation/VERIFICATION.md`](../docs/validation/VERIFICATION.md) and [`../AGENTS.md`](../AGENTS.md).

@@ -14,7 +14,7 @@ Bibliography: [references.bib](../docs/manuscript/references.bib). Each R-number
 
 ## Project facts inspected read-only
 
-Project root: /Volumes/GitVault/Username/docxology/Private/active_inference_battleship.
+Project root: active_inference_battleship.
 
 Read README.md, docs/architecture/MODEL.md, docs/guides/DECISION_LAB.md, models/battleship.gnn.md, src/core/inference.ts, src/core/fleet.ts, src/core/game.ts, and the counterfactual/sweep portions of src/core/analysis.ts. Inspected source metadata in src/generated/model.json. The following are observations from those sources, rather than claims established by the external literature:
 

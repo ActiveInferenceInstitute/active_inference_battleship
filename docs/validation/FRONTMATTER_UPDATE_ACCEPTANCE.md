@@ -35,7 +35,7 @@ The frozen source (local artifact: `../.cache/frontmatter-review-r4/source-manif
 | Capture | `ab4c4aba263925dc7d08f55f47258563c68f023848da6142f40a24f83c4a6a37` |
 | Input | `af534bfb588371d63ec6ae37afb1d7c31173c1094efa051a9c03034ea0c6d094` |
 
-Independent terminal reports are retained on GitVault under `Local/cache/active-inference-battleship/`:
+Independent terminal reports are retained on external storage under `Local/cache/active-inference-battleship/`:
 
 - A: `frontmatter-a-r4-20261024/REPORT.md`, SHA-256 `3e11fe808ac9b793b8cfa005c7d0b320ca753b1f7dba9eb79527961e77939147`.
 - B: `frontmatter-b-r4-20261024/audit-report.md`, SHA-256 `5ed24cd351d8d9aacefb4360706a54d64e10a4ad91259945d129d01ff407515e`.
