@@ -19,7 +19,7 @@ and [`../research/`](../research/README.md); domain logic stays in those modules
 | `capture-*.ts`                                   | Dashboard/manuscript screenshot capture for figures.                                                                                                                                                                |
 | `test-reader-*.ts`                               | Reader loading, failure, cascade, table, image, and native-lifecycle checks.                                                                                                                                        |
 | `chrome-temporary.ts`                            | Short per-run Chrome TMPDIR for the reader cameras and checks, sized to fit the singleton socket path.                                                                                                              |
-| `paths.ts`, `declarations.ts`                    | Cache path resolution and package declarations.                                                                                                                                                                  |
+| `paths.ts`, `declarations.ts`                    | Cache path resolution and package declarations.                                                                                                                                                                     |
 
 ## Examples
 
