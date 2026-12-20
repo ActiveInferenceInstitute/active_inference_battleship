@@ -22,7 +22,7 @@ The generated model lists every file in the parser digest. That source binding i
 
 `bun run check` passed lint, **45 tests**, model freshness, strict TypeScript checking, and the production build. Bun measured 100% line coverage for all imported `src/core` modules; aggregate imported-module line coverage was 99.28%. This is not UI or upstream Python coverage.
 
-`bun run test:negative` retained real failing test output for all three deliberately broken implementations: disabled Bayes update, reversed epistemic sign, and disabled repeat-shot guard. The primary run is under GitVault `Local/cache/active-inference-battleship/tmp/negative-controls-6Oa6Jc`; the independent rerun is `negative-controls-tIHqaa`.
+`bun run test:negative` retained real failing test output for all three deliberately broken implementations: disabled Bayes update, reversed epistemic sign, and disabled repeat-shot guard. The primary run is under the original run directory `Local/cache/active-inference-battleship/tmp/negative-controls-6Oa6Jc`; the independent rerun is `negative-controls-tIHqaa`.
 
 Independent source/model review round 3 passed after reproducing and repairing five findings from earlier rounds:
 
@@ -34,7 +34,7 @@ Independent source/model review round 3 passed after reproducing and repairing f
 
 The independent review checked 1,410 action cases against a separate direct-probability oracle, with maximum discrepancy `1.1e−14`. Nine noise values, including `Number.MIN_VALUE`, produced finite diagnostics for both actors; maximum VFE identity residual was `5.6e−16`. Restoring the faulty prior-weight KL in an external copy reproduced infinity and caused the new regression to fail. Throwing selected-truth getters verified both assistants' observation boundary.
 
-The independent results and 40-file source manifest are retained under GitVault `Local/cache/active-inference-battleship/tmp/source-gate-r3-NLHtqr`. Numerical approval remains scoped to this declared finite model.
+The independent results and 40-file source manifest are retained under the original run directory `Local/cache/active-inference-battleship/tmp/source-gate-r3-NLHtqr`. Numerical approval remains scoped to this declared finite model.
 
 ## Browser evidence
 
@@ -50,7 +50,7 @@ The native 200% Chrome zoom probe (local artifact: `../.cache/native-zoom/2026-1
 
 The real worker API probe (local artifact: `../.cache/worker-api-results.json`), reproduced by its retained script (local artifact: `../.cache/worker-api-probe.ts`), exercised the browser client through an actual Vite module and real Chrome workers. Pre-aborted and subsequently cancelled requests rejected with `AbortError`; an uncloneable request rejected with the browser's `DataCloneError`; invalid seed/replay requests rejected through the real worker; a valid creation returned a ready game. No workers remained afterward. No worker or clock implementation was mocked.
 
-Independent visual round 1 reproduced failures despite the earlier green browser checks. The retained red reproductions (local artifact: `../.cache/visual-red/results.json`) establish offline guide session loss, missing import feedback, inaccessible autoplay pause outside Play, and raw replay validation errors. The original 44-image packet is preserved under GitVault `Local/artifacts/active-inference-battleship-visual-r1-revise`, including the corrupted tall mobile image.
+Independent visual round 1 reproduced failures despite the earlier green browser checks. The retained red reproductions (local artifact: `../.cache/visual-red/results.json`) establish offline guide session loss, missing import feedback, inaccessible autoplay pause outside Play, and raw replay validation errors. The original 44-image packet is preserved under the original run directory `Local/artifacts/active-inference-battleship-visual-r1-revise`, including the corrupted tall mobile image.
 
 Repairs bundle the guide, pause autoplay outside Play, expose cancellable operation progress on every view, localize concise replay errors, align DOM/visual focus order, enlarge reading text and ordinary touch areas, constrain prose measure, add a selected navigation marker and plain view titles, and use labeled mobile table records. Essential boundary contrasts against raised/panel backgrounds are 4.75/5.40 in dark mode and 3.84/4.48 in light mode. Long captures now use viewport segments with 200 CSS pixels of overlap instead of exceeding Chromium's full-page compositing limit.
 
@@ -66,6 +66,6 @@ These are loopback production-build measurements, not deployed-network guarantee
 
 ## Custody and reproducibility
 
-Source, build outputs, browser profiles, temporary files, and caches remain on GitVault. A repository lease protected the build. No commit, remote publication, or deployment was performed. The production preview is served on loopback port 5186; stop it before running the development server on that same strict port.
+Source, build outputs, browser profiles, temporary files, and caches remain on external storage. A repository lease protected the build. No commit, remote publication, or deployment was performed. The production preview is served on loopback port 5186; stop it before running the development server on that same strict port.
 
 Reproduce the checks using [the verification protocol](VERIFICATION.md) and [the setup instructions](../../README.md). Preserve failed reports before rerunning Playwright, since its output directory is reused. Retained external red browser artifacts include `Local/artifacts/active-inference-battleship-e2e-first-failure`, `active-inference-battleship-e2e-second-failure`, and the JSON-import failure report. A green earlier run is also retained separately from the final matrix.

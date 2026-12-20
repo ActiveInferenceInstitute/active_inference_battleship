@@ -68,25 +68,21 @@ The workflow uses its pinned `setup-bun`, `setup-node` and `setup-uv` actions;
 it does **not** use the organization `setup-python-uv` composite action. Hosted
 GitHub Actions is currently unavailable for the organization (billing lock), so
 the workflow does not run. Until it returns, the evidence for a change is
-`VAULT_ROOT=<ancestor> bun run gate all` run locally on the exact commit; a
+`bun run gate all` run locally on the exact commit; a
 local subset is not that evidence. See [the GNN pointer](../.github/GNN.md) and
 [GNN specification](architecture/GNN_SPECIFICATION.md).
 
 ## Interpreter prerequisites on this host
 
 The real upstream checkout is read-only input. `GNN_ROOT` may select it;
-`GNN_PYTHON` selects an interpreter with NumPy, defusedxml and psutil. Both
-`sys.prefix` and `sys.base_prefix` must resolve inside GitVault. A venv physically
-inside GitVault but linked to a home-directory uv Python fails that guard.
-Do not rebuild or install into the GNN checkout just to run this project.
-
-An independent interpreter was provisioned under GitVault's local project cache,
-using a managed Python under GitVault's runtime store:
+`GNN_PYTHON` selects an interpreter with NumPy, defusedxml and psutil. Use an existing compatible
+environment. Keep both dependency checkouts unchanged during validation.
 
 ```sh
-# VAULT is the mounted vault containing vault.toml and Username/.
-export GNN_PYTHON="$VAULT/Local/cache/active-inference-battleship/gnn-python/bin/python"
-export TEMPLATE_PYTHON="$VAULT/Local/cache/active-inference-battleship/template-python/bin/python"
+export GNN_ROOT=/path/to/Generalized_Notation_Notation
+export GNN_PYTHON=/path/to/parser-environment/bin/python
+export TEMPLATE_ROOT=/path/to/template
+export TEMPLATE_PYTHON=/path/to/render-environment/bin/python
 bun run gate all
 bun run manuscript:render
 ```
@@ -106,7 +102,7 @@ Zod dependency tree; no dependency installation or canonical write was performed
 
 The template-cache interpreter alone lacked SciPy, so the Python custody tests
 explicitly selected the already prepared template interpreter instead. Both
-selected environments and their bases were vault-local. This is a recorded
+selected environments and their bases were on external storage. This is a recorded
 runtime choice, not a successful test of every runtime or a silent fallback.
 
 No successful engine work is repeated for documentation. Full package/build,

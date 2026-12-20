@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readdir, readFile, realpath, rm } from "node:fs/promise
 import { dirname, join } from "node:path";
 import { upstreamRoot } from "../scripts/gnn-source";
 import { withManuscriptEnvironment } from "../scripts/manuscript";
-import { externalEnvironment, gnnPython, projectRoot, vaultRoot } from "../scripts/paths";
+import { cacheRoot, externalEnvironment, gnnPython, projectRoot } from "../scripts/paths";
 import { runTemplatePython } from "../scripts/template-process";
 import { slow } from "./timeout";
 
@@ -107,7 +107,7 @@ test(
   "SIGTERM retains invocation ownership from handler installation through cleanup",
   async () => {
     const env = await environment();
-    const parent = join(vaultRoot(), "Local/cache/active-inference-battleship/manuscript");
+    const parent = join(cacheRoot(env), "manuscript");
     await mkdir(parent, { recursive: true });
     const previous = new Set(await readdir(parent));
     const child = Bun.spawn(

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Page } from "@playwright/test";
-import { externalEnvironment, projectRoot, vaultRoot } from "./paths";
+import { externalEnvironment, projectRoot } from "./paths";
 
 export async function captureReadingFrame(
   page: Page,
@@ -141,7 +141,7 @@ export async function captureReadingFrame(
 export function paintValidatorPython(
   env: Record<string, string | undefined> = process.env,
 ): string {
-  const template = env["TEMPLATE_ROOT"] ?? join(vaultRoot(), "Username/docxology/Public/template");
+  const template = env["TEMPLATE_ROOT"] ?? join(projectRoot, "../template");
   return env["TEMPLATE_PYTHON"] ?? join(template, ".venv/bin/python");
 }
 

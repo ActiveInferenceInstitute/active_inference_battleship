@@ -9,7 +9,7 @@ composite Python/uv action.
 
 Hosted GitHub Actions is currently unavailable for the organization (billing lock), so the
 job does not run. The evidence is the same gate run locally on the exact commit:
-`VAULT_ROOT=<ancestor> bun run gate all` (see the [run guide](../docs/RUN_GUIDE.md)).
+`bun run gate all` (see the [run guide](../docs/RUN_GUIDE.md)).
 
 The canonical [`models/gnn.pin.json`](../models/gnn.pin.json) has schema
 `gnn-importer-pin/v1`, recorded `2026-12-06`, and pins
@@ -57,9 +57,8 @@ wrapper could not call `python -m gnn.importers` at all and the migration was
 recorded as blocked; that interim state is superseded by this one. See the
 [GNN–FEP contract](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/docs/workflows/gnn-fep.md).
 
-The job definition creates a vault-shaped root and installs managed uv Python beneath it;
-both the interpreter's prefix and base prefix must resolve there. The pin is
-not the upstream checkout's working HEAD.
+The job installs managed uv Python for a separate parser checkout in the
+runner’s temporary directory. Import uses the pinned revision.
 
 For local commands, see the [run guide](../docs/RUN_GUIDE.md) and
 [verification protocol](../docs/validation/VERIFICATION.md). The default `bun run gate`
