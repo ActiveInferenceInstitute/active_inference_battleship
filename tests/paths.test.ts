@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdtempSync, realpathSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { cacheRoot, projectRoot } from "../scripts/paths";
+import { cacheRoot, externalEnvironment, projectRoot } from "../scripts/paths";
 
 describe("portable cache location", () => {
   test("a dedicated directory outside the checkout is accepted", () => {
@@ -12,6 +12,11 @@ describe("portable cache location", () => {
     } finally {
       rmSync(outside, { recursive: true, force: true });
     }
+  });
+
+  test("child snapshot paths match the physical temporary directory", () => {
+    const temporary = externalEnvironment()["TMPDIR"] as string;
+    expect(temporary).toBe(realpathSync(temporary));
   });
 
   test("relative and source directory overrides are refused", () => {

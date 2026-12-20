@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { isAbsolute, join, relative, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
 export const projectRoot = resolve(import.meta.dir, "..");
 
@@ -8,9 +8,11 @@ export const projectRoot = resolve(import.meta.dir, "..");
 export function cacheRoot(environment: NodeJS.ProcessEnv = process.env): string {
   const selected = environment["BATTLESHIP_CACHE"] ?? join(tmpdir(), "active-inference-battleship");
   if (!isAbsolute(selected)) throw new Error("BATTLESHIP_CACHE must be absolute");
-  const root = existsSync(selected) ? realpathSync(selected) : resolve(selected);
+  let parent = resolve(selected);
+  while (!existsSync(parent)) parent = dirname(parent);
+  const root = resolve(realpathSync(parent), relative(parent, selected));
   const path = relative(realpathSync(projectRoot), root);
-  if (!path.startsWith("../") && path !== ".." && !isAbsolute(path))
+  if (!path.startsWith(`..${sep}`) && path !== ".." && !isAbsolute(path))
     throw new Error("BATTLESHIP_CACHE must be outside the project");
   mkdirSync(root, { recursive: true, mode: 0o700 });
   if (realpathSync(root) !== root) throw new Error("Use the canonical cache path");
@@ -28,7 +30,7 @@ export function externalEnvironment(): Record<string, string> {
   return {
     ...process.env,
     BATTLESHIP_CACHE: root,
-    TMPDIR: temporary,
+    TMPDIR: realpathSync(temporary),
     BUN_INSTALL_CACHE_DIR: process.env["BUN_INSTALL_CACHE_DIR"] ?? join(root, "bun"),
     UV_CACHE_DIR: process.env["UV_CACHE_DIR"] ?? join(root, "uv"),
     UV_LINK_MODE: "copy",
