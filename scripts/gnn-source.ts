@@ -1,6 +1,6 @@
 import { mkdir, readFile, realpath } from "node:fs/promises";
-import { isAbsolute, join, relative } from "node:path";
-import { projectRoot, vaultRoot } from "./paths";
+import { join, relative } from "node:path";
+import { projectRoot } from "./paths";
 
 /**
  * The two git objects a fetch names. Transport only: the pinned tree does not
@@ -37,15 +37,7 @@ export async function pinTransport(
 
 /** The canonical upstream checkout the pin is resolved against. */
 export async function upstreamRoot(provider = process.env["GNN_ROOT"]): Promise<string> {
-  const vault = vaultRoot();
-  const upstream = await realpath(
-    provider ??
-      join(vault, "Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation"),
-  );
-  const containment = relative(vault, upstream);
-  if (containment.startsWith("..") || isAbsolute(containment))
-    throw new Error("GNN_ROOT is outside GitVault");
-  return upstream;
+  return realpath(provider ?? join(projectRoot, "../Generalized_Notation_Notation"));
 }
 
 async function git(

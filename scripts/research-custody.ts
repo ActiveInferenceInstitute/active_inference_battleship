@@ -204,7 +204,7 @@ export async function publishResearchSnapshot(
   for (const name of outputs) {
     await snapshot.assertUnchanged();
     await mkdir(dirname(join(snapshot.root, name)), { recursive: true });
-    // A same-vault hard link is atomic and refuses existing paths, including racing writers.
+    // A same-filesystem hard link is atomic and refuses existing paths, including racing writers.
     await link(join(snapshot.output, name), join(snapshot.root, name));
   }
 }

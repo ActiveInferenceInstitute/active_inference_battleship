@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { materializePinned } from "./gnn-source";
-import { externalEnvironment, projectRoot, vaultRoot } from "./paths";
+import { cacheRoot, externalEnvironment, projectRoot } from "./paths";
 import { runTemplatePython } from "./template-process";
 
 /** Scratch belongs to one invocation, and survives until its child has settled. */
@@ -15,9 +15,8 @@ export async function withManuscriptEnvironment<T>(
   process.on("SIGTERM", cancel);
   let cache: string | undefined;
   try {
-    const template =
-      environment["TEMPLATE_ROOT"] ?? join(vaultRoot(), "Username/docxology/Public/template");
-    const parent = join(vaultRoot(), "Local/cache/active-inference-battleship/manuscript");
+    const template = environment["TEMPLATE_ROOT"] ?? join(projectRoot, "../template");
+    const parent = join(cacheRoot(environment), "manuscript");
     await mkdir(parent, { recursive: true });
     cancellation.signal.throwIfAborted();
     cache = await mkdtemp(join(parent, "run-"));
@@ -27,12 +26,7 @@ export async function withManuscriptEnvironment<T>(
       environment["GNN_ROOT"],
       cancellation.signal,
     );
-    const soffice =
-      environment["SOFFICE"] ??
-      join(
-        vaultRoot(),
-        "Local/runtimes/libreoffice-26.8.1/LibreOffice/LibreOffice.app/Contents/MacOS/soffice",
-      );
+    const soffice = environment["SOFFICE"] ?? Bun.which("soffice");
     const escapeXml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
     const fontConfig = join(cache, "fonts.conf"),
       fontCache = join(cache, "fontconfig");
@@ -41,7 +35,7 @@ export async function withManuscriptEnvironment<T>(
     await mkdir(temporary);
     await writeFile(
       fontConfig,
-      `<?xml version="1.0"?><fontconfig><dir>${escapeXml(join(dirname(dirname(soffice)), "Resources/fonts/truetype"))}</dir><cachedir>${escapeXml(fontCache)}</cachedir></fontconfig>\n`,
+      `<?xml version="1.0"?><fontconfig><dir>${escapeXml(soffice ? join(dirname(dirname(soffice)), "Resources/fonts/truetype") : "/usr/share/fonts")}</dir><cachedir>${escapeXml(fontCache)}</cachedir></fontconfig>\n`,
       { flag: "wx" },
     );
     cancellation.signal.throwIfAborted();
@@ -56,7 +50,7 @@ export async function withManuscriptEnvironment<T>(
         PYTHONPATH: [template, projectRoot, join(source, "src"), environment["PYTHONPATH"]]
           .filter(Boolean)
           .join(":"),
-        SOFFICE: soffice,
+        ...(soffice ? { SOFFICE: soffice } : {}),
         XDG_CACHE_HOME: join(cache, "xdg"),
         FONTCONFIG_FILE: fontConfig,
       },

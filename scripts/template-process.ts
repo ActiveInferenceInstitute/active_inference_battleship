@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { externalEnvironment, projectRoot, vaultRoot } from "./paths";
+import { externalEnvironment, projectRoot } from "./paths";
 
 /** Use the selected existing interpreter; retain child status and await signals before cleanup. */
 export async function runTemplatePython(
@@ -8,7 +8,7 @@ export async function runTemplatePython(
   cwd = projectRoot,
   signal?: AbortSignal,
 ): Promise<number> {
-  const template = env["TEMPLATE_ROOT"] ?? join(vaultRoot(), "Username/docxology/Public/template");
+  const template = env["TEMPLATE_ROOT"] ?? join(projectRoot, "../template");
   const python = env["TEMPLATE_PYTHON"] ?? join(template, ".venv/bin/python");
   const child = Bun.spawn(
     ["uv", "run", "--no-project", "--no-sync", "--python", python, "python", "-B", ...args],

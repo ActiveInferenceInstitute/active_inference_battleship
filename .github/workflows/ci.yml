@@ -4,7 +4,7 @@ name: Repository gate
 # every command and deduplicates shared prerequisites (notably pinned GNN).
 # Hosted GitHub Actions is currently unavailable for the organization (billing
 # lock), so this workflow does not run; the evidence for a change is the local
-# gate on the exact commit: `VAULT_ROOT=<ancestor> bun run gate all`.
+# gate on the exact commit: `bun run gate all`.
 # The workflow is kept so it runs unchanged once hosted Actions returns.
 on:
   push:
@@ -39,23 +39,13 @@ jobs:
           version: "0.13.7"
 
 
-      # scripts/paths.ts resolves the vault by walking up from the project for a
-      # directory holding `vault.toml` and `Username`; parse_gnn.py then refuses a
-      # Python whose sys.prefix or sys.base_prefix is outside that same root. The
-      # checkout sits two levels below the runner work directory, so CI marks that
-      # directory as the vault and fetches the pinned checkout to the canonical
-      # path the importer resolves by default.
-      - name: Assemble the vault-shaped root
+      - name: Locate the parser and caches outside the checkout
         run: |
-          VAULT=$(cd "$GITHUB_WORKSPACE/../.." && pwd)
-          touch "$VAULT/vault.toml"
-          mkdir -p "$VAULT/Username/ActiveInferenceInstitute/Public"
           {
-            echo "VAULT_ROOT=$VAULT"
-            echo "TMPDIR=$VAULT/Local/cache/active-inference-battleship/tmp"
-            echo "BUN_INSTALL_CACHE_DIR=$VAULT/Local/cache/active-inference-battleship/bun"
+            echo "GNN_ROOT=$RUNNER_TEMP/Generalized_Notation_Notation"
+            echo "BATTLESHIP_CACHE=$RUNNER_TEMP/battleship"
+            echo "BUN_INSTALL_CACHE_DIR=$RUNNER_TEMP/battleship/bun"
           } >> "$GITHUB_ENV"
-          mkdir -p "$VAULT/Local/cache/active-inference-battleship/tmp"
 
       - name: Install locked tooling and prepare the offline consumer cache
         run: |
@@ -64,7 +54,7 @@ jobs:
 
       - name: Provision the pinned upstream checkout
         run: |
-          GNN="$VAULT_ROOT/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation"
+          GNN="$GNN_ROOT"
           # scripts/gnn-source.ts is the one accessor that names the pinned git
           # objects; the reader validates the pin itself during the gate.
           eval "$(bun scripts/gnn-source.ts)"
@@ -73,10 +63,6 @@ jobs:
           # A pin that no longer resolves upstream fails here rather than passing.
           git -C "$GNN" fetch --depth 1 origin "$REVISION" "refs/tags/$TAG:refs/tags/$TAG"
           git -C "$GNN" checkout --quiet --detach "$REVISION"
-          # The venv interpreter and its base installation must both resolve inside
-          # the vault, so install a managed Python into the vault and build the
-          # venv from it instead of accepting whatever interpreter is on PATH.
-          export UV_PYTHON_INSTALL_DIR="$VAULT_ROOT/Local/runtimes/uv-python"
           uv python install 3.12
           uv venv --python 3.12 --python-preference only-managed --no-project "$GNN/.venv"
           uv pip install --python "$GNN/.venv/bin/python" numpy defusedxml psutil
@@ -86,9 +72,9 @@ jobs:
 
       - name: Report the pinned GNN release from the reader
         run: |
-          GNN="$VAULT_ROOT/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation"
+          GNN="$GNN_ROOT"
           VERSION=$("$GNN/.venv/bin/python" -B scripts/parse_gnn.py --variables \
-            --source "$GNN" --repo . --vault "$VAULT_ROOT" |
+            --source "$GNN" --repo . |
             python3 -c 'import json, sys; print(json.load(sys.stdin)["gnn_tag"].removeprefix("v"))')
           test -n "$VERSION"
           echo "gnn-version=${VERSION}" >> "$GITHUB_STEP_SUMMARY"

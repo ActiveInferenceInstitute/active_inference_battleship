@@ -81,9 +81,6 @@ def validate_text_pixels(path: Path, frame: dict, root: Path | None = None) -> d
 
 def main() -> None:
     from research.manuscript import ROOT
-    vault=next(p for p in ROOT.parents if (p/"vault.toml").is_file())
-    if not all(Path(p).resolve().is_relative_to(vault) for p in (sys.prefix,sys.base_prefix)):
-        raise ValueError("Both Python prefixes must reside on GitVault")
     parser=argparse.ArgumentParser(__doc__);parser.add_argument("manifest",type=Path);args=parser.parse_args()
     def confined(path: Path, *, exists: bool) -> Path:
         if not path.is_absolute():path=ROOT/path

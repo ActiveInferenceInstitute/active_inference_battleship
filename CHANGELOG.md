@@ -2,11 +2,9 @@
 
 ## Unreleased
 
-- `scripts/paths.ts` honors `VAULT_ROOT`, as the README and CI already set it.
-  When set, it must be an existing ancestor of the project; otherwise the
-  nearest ancestor holding `vault.toml` and `Username/` is used as before. The
-  gate and task scripts can now run from a checkout outside the GitVault layout
-  without creating marker files. `tests/paths.test.ts` covers the override.
+- Task scripts use `BATTLESHIP_CACHE` or temporary storage outside the
+  repository. Select the parser and renderer with `GNN_ROOT` and `TEMPLATE_ROOT`
+  independently of the project location. CI uses the same setup.
 
 ## 0.5.1 — 2026-12-01
 
@@ -56,9 +54,9 @@ The published 0.5.0 manuscript edition and its Zenodo record
   `FONTCONFIG_FILE`.
 - Give Chrome a short per-run `TMPDIR` in the reader cameras and checks
   (`scripts/chrome-temporary.ts`). Chrome binds its singleton socket beneath
-  `TMPDIR`, and a deep GitVault temporary directory exceeded the Unix socket
+  `TMPDIR`, and a deep project temporary directory exceeded the Unix socket
   path limit, so Chrome aborted at launch. Profiles, captures and receipts keep
-  their GitVault locations. `scripts/paths.ts` and the receipt-bound dashboard
+  their original locations. `scripts/paths.ts` and the receipt-bound dashboard
   capture script are unchanged, so the research receipts stay current.
 - Run reader paint validation on `TEMPLATE_PYTHON`, as rendering does. It
   previously always used the template checkout's `.venv`.
@@ -110,7 +108,7 @@ The published 0.5.0 manuscript edition and its Zenodo record
 - Run the full gate in hosted job `model-check`, retaining the `gnn conformance (pinned)` display name and commit-pinned Bun/uv setup actions.
 - Refresh the documentation hub, add a flat long-lived-document index, and link the run guide and generated gate timings. Document the unchanged GNN revision, gate aliases, historical-receipt boundaries, and separate browser/manuscript acceptance without hand-maintained current counts.
 - Keep installed-package acceptance offline after locked setup; cached real dependencies and all consumer assertions remain mandatory.
-- Resolve declared manuscript variables from the canonical pin into render-only copies, hash their inputs, and enforce the complete figure registry before rendering. Allow an explicit vault-local `TEMPLATE_PYTHON` without modifying the template checkout.
+- Resolve declared manuscript variables from the canonical pin into render-only copies, hash their inputs, and enforce the complete figure registry before rendering. Allow an explicit project-specific `TEMPLATE_PYTHON` without modifying the template checkout.
 - Regenerate capture-bound manuscript opening assets from a real production dashboard capture; preserve local-only historical evidence paths as labels rather than broken public links.
 
 ## 0.5.0 — Organization and visual explanation edition

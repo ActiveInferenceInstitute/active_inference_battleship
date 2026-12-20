@@ -14,7 +14,7 @@ let deep = "";
 let fitting = "";
 beforeAll(() => {
   root = mkdtempSync(join(tmpdir(), "chrome-temporary-test-"));
-  // A real directory whose socket path cannot fit, like a deep GitVault TMPDIR.
+  // A real directory whose socket path cannot fit, like a deep project TMPDIR.
   deep = join(root, "a".repeat(60), "b".repeat(60));
   mkdirSync(deep, { recursive: true });
   fitting = mkdtempSync("/tmp/ct-");

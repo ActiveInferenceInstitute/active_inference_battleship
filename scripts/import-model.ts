@@ -3,11 +3,10 @@ import { mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { compiledModelSchema } from "../src/model/schema";
 import { validateContract } from "./contract";
-import { materializePinned } from "./gnn-source";
-import { externalEnvironment, gnnPython, projectRoot, vaultRoot } from "./paths";
+import { materializePinned, upstreamRoot } from "./gnn-source";
+import { externalEnvironment, gnnPython, projectRoot } from "./paths";
 
 const sha = (bytes: string | Uint8Array) => createHash("sha256").update(bytes).digest("hex");
-const vault = vaultRoot();
 const specification = process.env["GNN_SPEC"] ?? join(projectRoot, "models/battleship.gnn.md");
 
 const environment = externalEnvironment();
@@ -17,10 +16,7 @@ const source = await mkdtemp(join(temporary, "gnn-pinned-"));
 try {
   // Run and hash the pinned revision itself, never the checkout's working tree.
   const { transport, revision } = await materializePinned(source);
-  const python = gnnPython(
-    process.env["GNN_ROOT"] ??
-      join(vault, "Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation"),
-  );
+  const python = gnnPython(await upstreamRoot());
   const processResult = Bun.spawn(
     [
       "uv",
@@ -38,8 +34,6 @@ try {
       specification,
       "--repo",
       projectRoot,
-      "--vault",
-      vault,
     ],
     { env: environment, stdout: "pipe", stderr: "pipe" },
   );

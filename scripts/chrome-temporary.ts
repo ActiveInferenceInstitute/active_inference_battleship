@@ -6,9 +6,9 @@ import { join } from "node:path";
  * Chrome binds its process-singleton socket at
  * `$TMPDIR/org.chromium.Chromium.XXXXXX/SingletonSocket` and aborts at launch
  * ("Socket path too long") when that path does not fit `sockaddr_un.sun_path`.
- * A deep GitVault TMPDIR exceeds it, so the browser process alone receives a
+ * A deep project TMPDIR exceeds it, so the browser process alone receives a
  * short per-run directory. Profiles, receipts and every other task file keep
- * their GitVault locations.
+ * their project locations.
  */
 export const SINGLETON_SOCKET_SUFFIX = "/org.chromium.Chromium.XXXXXX/SingletonSocket";
 const RUN_PREFIX = "bsr-";
@@ -34,7 +34,7 @@ export type ChromeTemporary = {
 
 /**
  * Create the browser's per-run temporary directory under the first candidate
- * whose singleton socket path fits: the task's GitVault TMPDIR, then the
+ * whose singleton socket path fits: the task's project TMPDIR, then the
  * process temporary directory, then `/tmp`. No candidate fitting is an error.
  */
 export function chromeTemporary(

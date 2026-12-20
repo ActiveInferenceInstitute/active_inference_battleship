@@ -13,7 +13,7 @@ bun run check:package
 node examples/headless.mjs
 ```
 
-The package build first reimports/checks the actual local GNN parser, then emits `lib/index.js`, a separate `lib/cli.js`, TypeScript declarations, and a source/artifact receipt. The public root imports no React, DOM, worker, file-system, server, Bun, or Python module. It includes the already compiled GNN model; consuming that build does not reparse arbitrary GNN or require a local upstream checkout. Rebuilding the source remains a GitVault development workflow with the documented GNN/Python prerequisites.
+The package build first reimports/checks the actual local GNN parser, then emits `lib/index.js`, a separate `lib/cli.js`, TypeScript declarations, and a source/artifact receipt. The public root imports no React, DOM, worker, file-system, server, Bun, or Python module. It includes the already compiled GNN model; consuming that build does not reparse arbitrary GNN or require a local upstream checkout. Rebuilding the source remains a source development workflow with the documented GNN/Python prerequisites.
 
 ```js
 import {
@@ -73,10 +73,10 @@ Natural-log values use nats. A truly impossible hypothesis has log weight negati
 Packing is preparation, not publication. Keep `private: true` and use a fresh external destination:
 
 ```sh
-bun pm pack --ignore-scripts --filename /path/on/GitVault/new-package.tgz
+bun pm pack --ignore-scripts --filename /path/to/new-package.tgz
 ```
 
-The explicit file list includes the ESM/declaration artifacts, raw GNN specification, shared project metadata, examples and selected interface documentation. It excludes development caches, browser profiles, test captures, generated paper editions, and local acceptance reports. The root README describes the source repository; archive consumers should start with this package guide. A separately created consumer can install the local tarball with `bun add /path/on/GitVault/new-package.tgz`; no registry publication is needed. Only the exact pinned Zod version is a runtime dependency; UI and verification tools remain development dependencies.
+The explicit file list includes the ESM/declaration artifacts, raw GNN specification, shared project metadata, examples and selected interface documentation. It excludes development caches, browser profiles, test captures, generated paper editions, and local acceptance reports. The root README describes the source repository; archive consumers should start with this package guide. A separately created consumer can install the local tarball with `bun add /path/to/new-package.tgz`; no registry publication is needed. Only the exact pinned Zod version is a runtime dependency; UI and verification tools remain development dependencies.
 
 `bun run test` builds a fresh package before testing. Real-file/subprocess gates pack and install the tarball in an isolated consumer, exercise Node/Bun imports and the example, check strict `NodeNext` declarations, require an intentionally wrong type assignment to fail, verify CLI/replay agreement, reject unsafe inputs and overwrite attempts, and reject changed sources, changed artifacts, unbound outputs and missing required artifacts. These checks do not assert scientific efficacy or establish a public release. `lib/manifest.json` binds build inputs before and after generation; `bun run check:package` verifies the current receipt and exact artifact inventory. A receipt detects changes relative to recorded local bytes; it is not a signature proving publisher authenticity.
 

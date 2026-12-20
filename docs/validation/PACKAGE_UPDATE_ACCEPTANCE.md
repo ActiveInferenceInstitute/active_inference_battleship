@@ -43,7 +43,7 @@ The original four R1 findings also passed both A2/B2 rechecks: nonblocking FIFO 
 
 The frozen packet has source SHA-256 `fc4ed942ebdf7ff6707584378887718bff5cd180b9c193946be9af9c17aafd97`, capture SHA-256 `d1a83a7e87be5dd959ad9230fcc17956166207e9561177843395cc433f82c4ce`, and input SHA-256 `8ba9350e4ef17b9f332b82a8ef7ffda24c3f6ac52b324acdd50784f52e8db398`. This completion report was authored afterward and is not a render/build input or part of the package archive.
 
-Evidence locations below are relative to the mounted GitVault root. They are private local verification records, not public release files:
+Evidence locations below are relative to the original evidence root. They are private local verification records, not public release files:
 
 - `Local/cache/active-inference-battleship/package-a-r2-20261024/review.md` and `image-ledger.json`.
 - `Local/cache/active-inference-battleship/package-b-r2-20261024/review.md` and `current-image-ledger.json`.

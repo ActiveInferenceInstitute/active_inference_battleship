@@ -368,10 +368,6 @@ def render() -> None:
 def _render(output: Path, input_before: dict[str, str], template: Path,
             template_before: dict[str, str]) -> None:
     verify_render_research()
-    vault = next((p for p in ROOT.parents if (p/"vault.toml").is_file()), None)
-    if vault is None or any(not Path(p).resolve().is_relative_to(vault)
-                            for p in (sys.prefix, sys.base_prefix)):
-        raise RuntimeError("Both Python environment and base interpreter must reside on GitVault")
     for tool in ("pandoc", "pandoc-crossref", "xelatex"):
         if shutil.which(tool) is None:
             raise RuntimeError(f"Required renderer tool unavailable: {tool}")
