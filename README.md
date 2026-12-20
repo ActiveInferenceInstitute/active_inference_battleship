@@ -44,7 +44,7 @@ bun run demo
 bun run build:dashboard
 ```
 
-These convenience commands use the checked-in, source-bound compiled model. They do not reparse arbitrary GNN or renew parser verification. The full parser/import, scientific, and manuscript workflows below retain their explicit pinned dependency and GitVault environment contracts. The downloadable core tarball works with Node 26 or Bun and includes TypeScript declarations.
+These convenience commands use the checked-in, source-bound compiled model. They do not reparse arbitrary GNN or renew parser verification. The full parser/import, scientific, and manuscript workflows below retain their explicit pinned dependency and interpreter requirements. The downloadable core tarball works with Node 26 or Bun and includes TypeScript declarations.
 
 Play against an agent, follow your assistant's suggested shots, or run both sides automatically. Change epistemic weight, hit preferences, policy precision, assumed sensor noise, and a spatial habit prior while watching the beliefs and action scores change.
 
@@ -64,19 +64,14 @@ Those commands assume the source checkout prerequisites below. A built local arc
 
 ## Run locally
 
-Source development uses Bun 1.4.4 or later, with caches bound to a mounted GitVault checkout. The fast gate does not need the Python parser. Full parser/package/build workflows additionally require uv and the local `Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation` repository under the vault root with its working Python environment. Google Chrome is additionally required for browser tests and the performance audit. The application itself has no browser extension, login, cloud service, API key, or runtime Python requirement. The built core package also runs in Node; see its separate runtime qualifications in the [package guide](docs/guides/PACKAGE.md) and the [run guide](docs/RUN_GUIDE.md).
-
-From the project directory, set `VAULT_ROOT` to the mounted GitVault ancestor
-that contains `vault.toml` and `Username/`:
+Use Bun 1.4.4 or later. The fast gate needs no Python parser. For full
+parser, package or build workflows, install uv and prepare a local GNN
+checkout with the pinned tag and commit. Its Python environment needs
+NumPy, defusedxml and psutil. The examples assume sibling checkouts.
 
 ```sh
-: "${VAULT_ROOT:?Set VAULT_ROOT to the mounted GitVault root}"
-export TMPDIR="${VAULT_ROOT}/Local/cache/active-inference-battleship/tmp"
-export BUN_INSTALL_CACHE_DIR="${VAULT_ROOT}/Local/cache/active-inference-battleship/bun"
-export UV_CACHE_DIR="${VAULT_ROOT}/Local/cache/active-inference-battleship/uv"
-export UV_PYTHON_INSTALL_DIR="${VAULT_ROOT}/Local/runtimes/uv-python"
-export UV_LINK_MODE=copy
-mkdir -p "${TMPDIR}" "${BUN_INSTALL_CACHE_DIR}"
+export GNN_ROOT="$(cd ../Generalized_Notation_Notation && pwd)"
+export GNN_PYTHON="$GNN_ROOT/.venv/bin/python"
 bun install --frozen-lockfile
 bun run model:check
 bun run dev
@@ -84,7 +79,9 @@ bun run dev
 
 Open **http://127.0.0.1:5186**. The server binds to loopback. Its port is strict: a conflict fails visibly instead of selecting a different port.
 
-All project task scripts bind caches and temporary directories to GitVault automatically. The exported variables above also keep the initial package installation external. Preserve GitVault repository leases when running development/gates alongside other owners; do not remove lock files. The public source is versioned in the repository linked above; local private development copies may retain independent Git state.
+Set `BATTLESHIP_CACHE` to an absolute directory outside the checkout to
+choose a cache location. Existing temporary directory and tool cache
+settings take precedence over defaults in the task scripts.
 
 To rebuild after an intentional GNN specification change, prime the offline
 package-test cache during the authorized online setup described in the
@@ -95,11 +92,11 @@ bun run model:import
 bun run gate all
 ```
 
-The canonical [`models/gnn.pin.json`](models/gnn.pin.json) uses schema `gnn-importer-pin/v1`, recorded `2026-12-06`, and pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`, commit `574a43ed25670d52e1e6c0a8418ab25cb2f47041`. Import and freshness checks read that pin, not the checkout's working HEAD, and the pinned revision's own `gnn.importers` reader validates the pin, the [pointer](.github/GNN.md) and the specification. The importer resolves the canonical GNN checkout beneath the detected vault root, so isolated staging copies work at different directory depths. Override `GNN_ROOT` and `GNN_PYTHON` when needed. Both Python's `sys.prefix` and `sys.base_prefix` must resolve on GitVault. Do not replace its Python or install into the upstream environment just to run this project.
+The canonical [`models/gnn.pin.json`](models/gnn.pin.json) uses schema `gnn-importer-pin/v1`, recorded `2026-12-06`, and pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`, commit `574a43ed25670d52e1e6c0a8418ab25cb2f47041`. Import and freshness checks read that pin, not the checkout's working HEAD, and the pinned revision's own `gnn.importers` reader validates the pin, the [pointer](.github/GNN.md) and the specification. Override `GNN_ROOT` and `GNN_PYTHON` to select a separate parser environment. Do not replace its Python or install into the upstream environment just to run this project.
 
-The workflow defines `bun run gate all` for pushes to `main` and pull requests in job `model-check`, displayed as `gnn conformance (pinned)`. It uses commit-pinned Bun and uv setup actions and installs dependencies once. The job provisions a vault-shaped root, the pinned upstream revision, and managed Python with both Python prefixes inside the vault. An unresolved pin, moved tag, or stale compiled model fails the job. See the [GNN CI pointer](.github/GNN.md).
+The workflow defines `bun run gate all` for pushes to `main` and pull requests in job `model-check`, displayed as `gnn conformance (pinned)`. It uses commit-pinned Bun and uv setup actions and installs dependencies once. The job provisions the pinned upstream checkout and managed Python in runner storage. An unresolved pin, moved tag, or stale compiled model fails the job. See the [GNN CI pointer](.github/GNN.md).
 
-Hosted GitHub Actions is currently unavailable for the ActiveInferenceInstitute organization (billing lock), so this workflow does not run. The evidence for a change is the local gate on the exact commit: `VAULT_ROOT=<ancestor> bun run gate all` (see the [run guide](docs/RUN_GUIDE.md)).
+Hosted GitHub Actions is currently unavailable for the ActiveInferenceInstitute organization (billing lock), so this workflow does not run. The evidence for a change is the local gate on the exact commit: `bun run gate all` (see the [run guide](docs/RUN_GUIDE.md)).
 
 For a production build:
 

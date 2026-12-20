@@ -5,7 +5,7 @@
 Measured 2026-11-12T13:18:02.499Z on darwin 27.0.0 arm64, Bun 1.4.4 (Node-compat 26.3.0, not the installed Node executable).
 One sequential wall-time sample per arm; setup/install excluded. Logs: `.cache/gate-measurements/` (local-only).
 
-Baseline: 6f13a64, 2026-11-12. GNN_PYTHON=GitVault/Local/cache/active-inference-battleship/gnn-python/bin/python; Python 3.14.10 with both prefixes on GitVault.
+Baseline: 6f13a64, 2026-11-12. GNN_PYTHON=Local/cache/active-inference-battleship/gnn-python/bin/python; Python 3.14.10 with both prefixes on external storage.
 Baseline commands and original observations: [gate-baseline.json](../../scripts/gate-baseline.json).
 After commands: `bun run gate <arm>`; actual leaves live in [scripts/run.ts](../../scripts/run.ts).
 
@@ -27,7 +27,7 @@ The new full plan also checks docs/links. One sample does not establish a genera
 
 - One sequential run per command; wall times from the shell date nanosecond clock.
 - No pre-existing dedicated fast-test or docs/link arm: their before values are unavailable, not zero.
-- Earlier failed prerequisites are excluded from passing samples: upstream Python base prefix was outside GitVault. No upstream repository environment was changed.
+- Earlier failed prerequisites are excluded from passing samples: upstream Python base prefix was outside the selected runtime root. No upstream repository environment was changed.
 - Full Bun suite observed 98 tests, zero failures, 1207 expect calls; this is not UI or upstream coverage.
 
 Refresh from the repository root with `bun run gate:measure` using the documented interpreter prerequisites in [RUN_GUIDE](../RUN_GUIDE.md).

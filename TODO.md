@@ -40,19 +40,14 @@ Current gate measurements belong in the
       offset failure that `docs/publication/MANUSCRIPT.md` describes. Observed
       on 2026-12-01; the table check itself passes.
 - [ ] `scripts/audit-performance.ts` and `scripts/test-hmr.ts` still pass the
-      GitVault `TMPDIR` to Chrome, so a deep vault path aborts them at launch.
+      project `TMPDIR` to Chrome, so a deep path aborts them at launch.
       They were not changed or run with the reader-camera fix.
 
 ## Environment prerequisites
 
-- [ ] Fast development checks need Bun 1.4.4 or later and a mounted GitVault
-      checkout. Full parser/package/build workflows additionally need `uv` and a
-      local `Generalized_Notation_Notation` checkout with a working Python
-      environment whose `sys.prefix` and `sys.base_prefix` resolve on GitVault.
-      `GNN_PYTHON` must name that vault-local interpreter; a bare
-      `bun run model:check` on `674a436` failed with
-      `Python prefix is outside GitVault` until it pointed at
-      `Local/cache/active-inference-battleship/gnn-python/bin/python`.
+- [ ] Fast development checks need Bun 1.4.4 or later.
+      Full workflows also need `uv`, the pinned GNN checkout and a working
+      parser environment selected by `GNN_PYTHON`.
       `bun run check` aliases fast and does not renew parser verification; use
       `bun run gate all` for the full release check.
       The bounded qualification selected existing compatible interpreters and

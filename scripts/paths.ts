@@ -1,49 +1,36 @@
-import { existsSync, realpathSync } from "node:fs";
-import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { existsSync, mkdirSync, realpathSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { isAbsolute, join, relative, resolve } from "node:path";
 
 export const projectRoot = resolve(import.meta.dir, "..");
 
-/**
- * The GitVault root that holds caches, runtimes and the canonical upstream
- * checkout. `VAULT_ROOT`, when set, names it explicitly and must contain the
- * project; otherwise the nearest ancestor holding `vault.toml` and `Username/`
- * is used.
- */
-export function vaultRoot(environment: NodeJS.ProcessEnv = process.env): string {
-  const project = realpathSync(projectRoot);
-  const declared = environment["VAULT_ROOT"];
-  if (declared) {
-    if (!existsSync(declared)) throw new Error(`VAULT_ROOT does not exist: ${declared}`);
-    const root = realpathSync(declared);
-    const inside = relative(root, project);
-    if (inside.startsWith("..") || isAbsolute(inside))
-      throw new Error(`VAULT_ROOT (${root}) must contain the project (${project})`);
-    return root;
-  }
-  let current = project;
-  while (dirname(current) !== current) {
-    if (existsSync(join(current, "vault.toml")) && existsSync(join(current, "Username")))
-      return current;
-    current = dirname(current);
-  }
-  throw new Error(
-    "Project must reside on the mounted GitVault volume (an ancestor holding vault.toml and Username/), or set VAULT_ROOT to an ancestor directory of the project",
-  );
+/** Select scratch storage independently of source and dependency checkouts. */
+export function cacheRoot(environment: NodeJS.ProcessEnv = process.env): string {
+  const selected = environment["BATTLESHIP_CACHE"] ?? join(tmpdir(), "active-inference-battleship");
+  if (!isAbsolute(selected)) throw new Error("BATTLESHIP_CACHE must be absolute");
+  const root = existsSync(selected) ? realpathSync(selected) : resolve(selected);
+  const path = relative(realpathSync(projectRoot), root);
+  if (!path.startsWith("../") && path !== ".." && !isAbsolute(path))
+    throw new Error("BATTLESHIP_CACHE must be outside the project");
+  mkdirSync(root, { recursive: true, mode: 0o700 });
+  if (realpathSync(root) !== root) throw new Error("Use the canonical cache path");
+  return root;
 }
 
-/** Interpreter that runs the pinned parser; the importer and its contract tests resolve it identically. */
 export function gnnPython(upstream: string): string {
   return process.env["GNN_PYTHON"] ?? join(upstream, ".venv/bin/python");
 }
 
 export function externalEnvironment(): Record<string, string> {
-  const root = vaultRoot();
+  const root = cacheRoot();
+  const temporary = process.env["TMPDIR"] ?? join(root, "tmp");
+  mkdirSync(temporary, { recursive: true, mode: 0o700 });
   return {
     ...process.env,
-    TMPDIR: join(root, "Local/cache/active-inference-battleship/tmp"),
-    BUN_INSTALL_CACHE_DIR: join(root, "Local/cache/active-inference-battleship/bun"),
-    UV_CACHE_DIR: join(root, "Local/cache/active-inference-battleship/uv"),
-    UV_PYTHON_INSTALL_DIR: join(root, "Local/runtimes/uv-python"),
+    BATTLESHIP_CACHE: root,
+    TMPDIR: temporary,
+    BUN_INSTALL_CACHE_DIR: process.env["BUN_INSTALL_CACHE_DIR"] ?? join(root, "bun"),
+    UV_CACHE_DIR: process.env["UV_CACHE_DIR"] ?? join(root, "uv"),
     UV_LINK_MODE: "copy",
     PYTHONDONTWRITEBYTECODE: "1",
   };
