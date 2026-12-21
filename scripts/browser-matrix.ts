@@ -6,6 +6,7 @@ import {
   type BrowserCase,
   browserCaseKey,
   collectBrowserCases,
+  requireBrowserInventory,
   requireExactBrowserCases,
   requireReportDigest,
 } from "./browser-receipts";
@@ -61,8 +62,7 @@ if (!(await Bun.file(inventoryPath).exists())) {
   );
   if ((await list.exited) !== 0) throw new Error(`Browser inventory failed: ${inventoryPath}`);
 }
-const inventory = collectBrowserCases(await readJson(inventoryPath));
-if (inventory.length !== 70) throw new Error(`Expected70 configured cases, got${inventory.length}`);
+const inventory = requireBrowserInventory(await readJson(inventoryPath));
 const configured = new Map(inventory.map((item) => [browserCaseKey(item), item]));
 interface Evidence {
   origin: "completed-batch" | "isolated-case";
@@ -194,7 +194,7 @@ for (const item of inventory) {
     reportSha256: reportSha256,
     cases: [item],
   });
-  console.log(`Completed${covered.size}/70: ${item.project}/${item.title}`);
+  console.log(`Completed ${covered.size}/${inventory.length}: ${item.project}/${item.title}`);
 }
 await requireUnchanged();
 if (covered.size !== inventory.length) throw new Error("Incomplete browser case coverage");
