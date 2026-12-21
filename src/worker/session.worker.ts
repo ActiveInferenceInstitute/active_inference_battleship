@@ -10,8 +10,7 @@ export type SessionRequest =
     }
   | { readonly type: "import"; readonly model: CompiledModel; readonly text: string };
 export type SessionResponse =
-  | { readonly ok: true; readonly session: Session }
-  | { readonly ok: false; readonly error: string };
+  { readonly ok: true; readonly session: Session } | { readonly ok: false; readonly error: string };
 
 self.addEventListener("message", (event: MessageEvent<SessionRequest>) => {
   try {
