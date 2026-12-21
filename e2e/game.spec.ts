@@ -273,11 +273,11 @@ for (const theme of ["dark", "light"]) {
       await page.getByLabel("Color theme").selectOption(theme);
       await page.getByRole("button", { name: tab, exact: true }).click();
       await expect(page.locator("h1")).toBeVisible();
-      const dimensions = await page.evaluate(() => ({
-        width: innerWidth,
-        scroll: document.documentElement.scrollWidth,
-      }));
-      expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width);
+      // Mobile Chrome can expand innerWidth to match an overflowing document.
+      const viewport = page.viewportSize();
+      if (!viewport) throw new Error("Expected a configured viewport");
+      const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect.soft(pageWidth).toBeLessThanOrEqual(viewport.width);
       expect(
         (
           await new AxeBuilder({ page })
@@ -288,6 +288,45 @@ for (const theme of ["dark", "light"]) {
       await capture(page, `${evidence}/${theme}-${tab.replaceAll(/[^a-z]/gi, "-")}.png`);
       await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
       await capture(page, `${evidence}/${theme}-${tab.replaceAll(/[^a-z]/gi, "-")}-end.png`, false);
+      if (tab === "Model & guide") {
+        const stageOverflow = await page
+          .locator(".gnn-stages li")
+          .evaluateAll((stages) => stages.map((stage) => stage.scrollWidth - stage.clientWidth));
+        expect.soft(stageOverflow).toEqual([0, 0, 0, 0, 0]);
+        const source = page.getByRole("link", {
+          name: "ActiveInferenceInstitute/active_inference_battleship",
+          exact: true,
+        });
+        await expect(source).toBeVisible();
+        await source.scrollIntoViewIfNeeded();
+        const fragments = await source.evaluate((link, requested) => {
+          const panel = link.closest(".release-plan")?.getBoundingClientRect();
+          const view = window.visualViewport;
+          if (!panel || !view) throw new Error("Missing release panel or visual viewport");
+          const left = Math.max(panel.left, view.offsetLeft);
+          const top = Math.max(panel.top, view.offsetTop);
+          const right = Math.min(panel.right, view.offsetLeft + view.width, requested.width);
+          const bottom = Math.min(panel.bottom, view.offsetTop + view.height, requested.height);
+          const range = document.createRange();
+          range.selectNodeContents(link);
+          return Array.from(range.getClientRects(), (rect) => ({
+            width: rect.width,
+            height: rect.height,
+            overflow: Math.max(
+              left - rect.left,
+              rect.right - right,
+              top - rect.top,
+              rect.bottom - bottom,
+            ),
+          }));
+        }, viewport);
+        expect(fragments.length).toBeGreaterThan(0);
+        for (const fragment of fragments) {
+          expect(fragment.width).toBeGreaterThan(0);
+          expect(fragment.height).toBeGreaterThan(0);
+          expect(fragment.overflow).toBeLessThanOrEqual(0.5);
+        }
+      }
     });
   }
 }
