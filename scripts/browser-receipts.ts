@@ -76,6 +76,20 @@ export function collectBrowserCases(value: unknown, requirePass = false): Browse
   return cases;
 }
 
+/** Keep the configured project counts independent of the reports being accepted. */
+export function requireBrowserInventory(value: unknown): BrowserCase[] {
+  const cases = collectBrowserCases(value);
+  const expected = { desktop: 34, wide: 8, mobile: 30 };
+  const total = Object.values(expected).reduce((sum, count) => sum + count, 0);
+  if (cases.length !== total)
+    throw new Error(`Expected ${total} configured cases, got ${cases.length}`);
+  for (const [project, count] of Object.entries(expected)) {
+    const actual = cases.filter((item) => item.project === project).length;
+    if (actual !== count) throw new Error(`Expected ${count} ${project} cases, got ${actual}`);
+  }
+  return cases;
+}
+
 export function requireExactBrowserCases(value: unknown, expected: readonly BrowserCase[]): void {
   const actual = collectBrowserCases(value, true).map(browserCaseKey).sort();
   const keys = expected.map(browserCaseKey).sort();

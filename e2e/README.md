@@ -13,8 +13,9 @@ bun run test:e2e
 ```
 
 `test:e2e` serves the existing production `dist/` on port 5187, so build first. The
-browser matrix (`bun run test:browser-matrix`) re-runs 70 source-bound cases with a
-fresh browser process per case.
+browser matrix (`bun run test:browser-matrix`) checks 72 cases across desktop (34),
+wide (8), and mobile (30). It starts a fresh browser process for each new case
+and verifies saved reports against the same source and build before reusing them.
 
 ## What is here
 
