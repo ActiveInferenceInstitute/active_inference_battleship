@@ -1490,6 +1490,10 @@ footer {
   padding: var(--s4);
   border-radius: var(--radius-control);
 }
+.release-plan a,
+.gnn-stages li > div {
+  overflow-wrap: anywhere;
+}
 .gnn-stage-number {
   display: grid;
   place-content: center;
