@@ -4,6 +4,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   collectBrowserCases,
+  requireBrowserInventory,
   requireExactBrowserCases,
   requireReportDigest,
 } from "../scripts/browser-receipts";
@@ -17,6 +18,35 @@ const expectedCase = {
   title: "preserves a resident game through offline guide navigation and pauses outside Play",
 };
 const expected = [expectedCase];
+
+describe("browser matrix inventory", () => {
+  const inventory = (desktop = 34, wide = 8, mobile = 30) => ({
+    suites: Object.entries({ desktop, wide, mobile }).map(([projectName, length]) => ({
+      specs: Array.from({ length }, (_, index) => ({
+        file: "game.spec.ts",
+        title: `case ${index}`,
+        tests: [{ projectName }],
+      })),
+    })),
+  });
+
+  test("accepts the complete project split without treating a listing as a pass", () => {
+    const listed = inventory();
+    expect(requireBrowserInventory(listed)).toHaveLength(72);
+    expect(() => collectBrowserCases(listed, true)).toThrow();
+  });
+  test("rejects missing, extra and redistributed cases", () => {
+    expect(() => requireBrowserInventory(inventory(33, 8, 29))).toThrow("Expected 72");
+    expect(() => requireBrowserInventory(inventory(34, 8, 31))).toThrow("Expected 72");
+    expect(() => requireBrowserInventory(inventory(34, 7, 31))).toThrow("wide");
+  });
+  test("rejects a duplicate identity even when all project counts match", () => {
+    const listed = inventory();
+    listed.suites[0]?.specs.copyWithin(1, 0, 1);
+    expect(() => requireBrowserInventory(listed)).toThrow("Duplicate browser case");
+  });
+});
+
 describe("real browser evidence receipts", () => {
   test("accepts the exact case from a real standalone Playwright run", () => {
     expect(collectBrowserCases(positive, true)).toEqual(expected);
