@@ -181,7 +181,8 @@ The core has no React, DOM, network, hidden mutable random state, or server depe
 ```sh
 bun run gate              # default fast: lint, types, docs, fast tests; no builds/parser/coverage
 bun run check             # alias for fast, not the former full check chain
-bun run gate all          # full release check: lint, types, docs, all tests with coverage, build
+bun run gate all          # full release check: lint, types, docs, all Bun suites with coverage, build
+                          # (Playwright browser acceptance is separate: test:e2e and test:browser-matrix)
 bun run gate gnn          # pinned Python parser and compiled-model freshness only
 bun run test              # full package build and all Bun tests with coverage
 bun run test:negative     # real broken-code controls in preserved external copies
