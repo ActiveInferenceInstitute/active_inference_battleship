@@ -1,4 +1,101 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
+
+test("keeps the finite-catalog explanation readable without color at 200% zoom", async ({
+  page,
+}, info) => {
+  const width = 640;
+  await page.setViewportSize({ width, height: 800 });
+  await page.goto("/");
+  // CSS zoom enlarges text and reflows the dashboard into about 320 CSS pixels.
+  await page.addStyleTag({ content: "html { zoom: 2; filter: grayscale(1); }" });
+
+  await expect(page.getByText("GNN model imported", { exact: true })).toBeVisible();
+  await page.getByLabel("Color theme").focus();
+  const workspace = page.getByRole("navigation", { name: "Workspace" });
+  for (const name of ["Play", "Diagnostics", "Decision explorer"]) {
+    await page.keyboard.press("Tab");
+    await expect(workspace.getByRole("button", { name, exact: true })).toBeFocused();
+  }
+  const explorer = workspace.getByRole("button", { name: "Decision explorer", exact: true });
+  const outline = await explorer.evaluate((node) => {
+    const style = getComputedStyle(node);
+    return { style: style.outlineStyle, width: Number.parseFloat(style.outlineWidth) };
+  });
+  expect(outline.style).toBe("solid");
+  expect(outline.width).toBeGreaterThanOrEqual(2);
+  await page.keyboard.press("Enter");
+  await expect(explorer).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Tab");
+  await expect(workspace.getByRole("button", { name: "Model & guide" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByLabel("Inspect agent", { exact: true })).toBeFocused();
+
+  const expectUnclippedText = async (locator: Locator) => {
+    await expect(locator).toBeVisible();
+    await locator.scrollIntoViewIfNeeded();
+    const problem = await locator.evaluate((element, viewportWidth) => {
+      const box = element.getBoundingClientRect();
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      let hasText = false;
+      for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+        if (!text.textContent?.trim()) continue;
+        range.selectNodeContents(text);
+        for (const line of range.getClientRects()) {
+          if (line.width === 0 || line.height === 0) continue;
+          hasText = true;
+          if (
+            line.left < Math.max(0, box.left) - 1 ||
+            line.right > Math.min(viewportWidth, box.right) + 1 ||
+            line.top < box.top - 1 ||
+            line.bottom > box.bottom + 1
+          ) {
+            return "Text lies outside the element or viewport width";
+          }
+          // Unlike Range geometry, browser hit testing respects clip-path and ancestor clipping.
+          const dx = Math.min(1, line.width / 4);
+          const dy = Math.min(1, line.height / 4);
+          for (const x of [line.left + dx, (line.left + line.right) / 2, line.right - dx]) {
+            for (const y of [line.top + dy, line.bottom - dy]) {
+              if (!text.parentElement?.contains(document.elementFromPoint(x, y))) {
+                return "Text is clipped or covered";
+              }
+            }
+          }
+        }
+      }
+      return hasText ? null : "No rendered text";
+    }, width);
+    expect(problem, `Expected unclipped text in ${locator}`).toBeNull();
+  };
+
+  const chartCaption = page
+    .getByRole("figure", { name: "Action trade-off plot" })
+    .locator("figcaption");
+  await expect(chartCaption).toContainText(/Leading [A-J]\d+.*Selected [A-J]\d+/);
+  await expectUnclippedText(chartCaption);
+  const caveat = page.getByText(/^Exact Bayes within a biased sampled catalog\./);
+  await expect(caveat).toContainText("no parameter learning");
+  await expectUnclippedText(caveat);
+  await caveat.screenshot({ path: info.outputPath("grayscale-finite-catalog-caveat.png") });
+
+  const disclosure = page.getByText("Inspect A / B / C / D / E / G / q_pi", { exact: true });
+  await page.getByRole("button", { name: "Export analysis JSON", exact: true }).focus();
+  await page.keyboard.press("Tab");
+  await expect(disclosure).toBeFocused();
+  await page.keyboard.press("Enter");
+  const table = page.getByRole("table", {
+    name: "GNN factors evaluated at sandbox settings",
+    exact: true,
+  });
+  const caption = table.locator("caption");
+  await expectUnclippedText(caption);
+  await caption.screenshot({ path: info.outputPath("grayscale-gnn-factor-caption.png") });
+  // The same accessible-name lookup must fail if the actual rendered caption is removed.
+  await caption.evaluate((node) => node.remove());
+  await expect(page.locator(".factor-inspector table")).toBeVisible();
+  await expect(table).toHaveCount(0);
+});
 
 test("keeps map markers legible across layers and themes", async ({ page }, info) => {
   await page.goto("/");

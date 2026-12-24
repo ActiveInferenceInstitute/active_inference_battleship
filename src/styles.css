@@ -49,6 +49,12 @@ summary {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
+.masthead :focus-visible,
+.guide-view :focus-visible,
+.diagnostics-view :focus-visible,
+.decision-lab :focus-visible {
+  outline-color: var(--text);
+}
 a {
   color: var(--accent);
   text-underline-offset: 4px;
@@ -160,28 +166,19 @@ nav {
 .nav-tab[aria-pressed="true"] {
   color: var(--text);
   background: var(--raised);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .header-meta {
   margin-left: auto;
-  flex-shrink: 0;
+  max-inline-size: 100%;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--s5);
+  gap: var(--s2) var(--s5);
 }
 .connection {
-  color: var(--accent);
-  font-size: var(--micro);
-  letter-spacing: 0.06em;
-  display: flex;
-  align-items: center;
-  gap: var(--s2);
-  white-space: nowrap;
-}
-.connection > span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
+  font-size: var(--explanation-caption);
 }
 .icon-button {
   display: grid;
@@ -587,7 +584,9 @@ input[type="number"] {
   font-size: var(--small);
 }
 .header-meta select {
-  min-inline-size: 9rem;
+  inline-size: auto;
+  min-inline-size: min(9rem, 100%);
+  max-inline-size: 100%;
 }
 .button {
   display: inline-flex;
@@ -807,7 +806,7 @@ input[type="number"] {
 }
 .tradeoff-readout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
   gap: var(--s4);
   margin-block: var(--s6);
 }
@@ -890,7 +889,7 @@ input[type="number"] {
 }
 .guide-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s5);
 }
 .prose {
@@ -1084,14 +1083,29 @@ footer {
 }
 .decision-lab {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s6);
 }
 .decision-lab .view-heading {
   margin-bottom: 0;
 }
+.decision-lab .tag,
+.guide-view .tag {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .lab-introduction,
 .lab-scope {
-  max-width: 70ch;
+  max-inline-size: 70ch;
+}
+.lab-scope {
+  padding: var(--s4);
+  border: 1px solid var(--control-edge);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  color: var(--text);
+  font-size: var(--explanation-text);
 }
 .lab-notice {
   padding: var(--s4);
@@ -1130,6 +1144,7 @@ footer {
 }
 .map-scale {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--s2);
   padding: var(--s3);
@@ -1222,6 +1237,18 @@ footer {
   white-space: normal;
   font-size: var(--small);
 }
+.factor-inspector caption.sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding-block-end: var(--s2);
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  font-size: var(--explanation-caption);
+  text-align: start;
+}
 .decision-lab .factor-inspector td {
   vertical-align: top;
   min-width: 0;
@@ -1249,9 +1276,6 @@ footer {
   }
   .controls-panel {
     grid-row: span 3;
-  }
-  .header-meta .connection {
-    display: none;
   }
   .brand-waves {
     display: none;
@@ -1521,14 +1545,14 @@ footer {
 }
 .action-tradeoff figure {
   margin: var(--s6) 0;
-  font-size: var(--small);
+  font-size: var(--explanation-caption);
 }
 .tradeoff-y-title {
   margin-bottom: var(--s5);
 }
 .tradeoff-chart {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-columns: 5ch minmax(0, 1fr);
   gap: var(--s2);
 }
 .tradeoff-y-ticks {
@@ -1577,7 +1601,7 @@ footer {
 }
 .tradeoff-x-ticks {
   position: relative;
-  height: 24px;
+  min-height: 1.6em;
   margin-top: var(--s3);
   font-family: var(--mono);
 }
@@ -1598,9 +1622,9 @@ footer {
 .action-tradeoff figcaption {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s4);
+  gap: var(--s2) var(--s4);
   margin-top: var(--s5);
-  font-size: var(--small);
+  overflow-wrap: anywhere;
 }
 .tradeoff-key {
   display: inline-flex;
@@ -1610,8 +1634,9 @@ footer {
 .tradeoff-ring,
 .tradeoff-square {
   display: inline-block;
-  width: 16px;
-  height: 16px;
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
   border: 2px solid var(--text);
 }
 .tradeoff-ring {

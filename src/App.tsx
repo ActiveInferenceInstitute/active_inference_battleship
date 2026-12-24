@@ -40,7 +40,7 @@ export function App({ initialSession }: { readonly initialSession: Session }) {
   return (
     <div className="app-shell">
       <a href="#main" className="skip-link">
-        Skip to game
+        Skip to workspace
       </a>
       <header className="masthead">
         <a className="brand" href="#main">
@@ -52,10 +52,7 @@ export function App({ initialSession }: { readonly initialSession: Session }) {
           <WavesIcon size={32} className="brand-waves" weight="thin" />
         </a>
         <div className="header-meta">
-          <span className="connection">
-            <span />
-            GNN MODEL IMPORTED
-          </span>
+          <span className="connection">GNN model imported</span>
           <select
             id="color-theme"
             aria-label="Color theme"
@@ -83,6 +80,7 @@ export function App({ initialSession }: { readonly initialSession: Session }) {
               type="button"
               key={tab.key}
               className="nav-tab"
+              aria-controls="main"
               aria-pressed={view === tab.key}
               onClick={() => setView(tab.key)}
             >
@@ -92,7 +90,7 @@ export function App({ initialSession }: { readonly initialSession: Session }) {
           ))}
         </nav>
       </header>
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         {error && (
           <div role="alert" className="error-message">
             {error}
