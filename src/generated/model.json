@@ -21,7 +21,7 @@
   },
   "source": {
     "specificationSha256": "a425a3f6b0bdc8cb28a165f92c27c6ea329d3e48d2ea3f16136a93fbb447c91c",
-    "upstreamCommit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+    "upstreamCommit": "fe5f9cc0d717e71e3855e0029843da4cc98ef3d4",
     "parserClosureSha256": "459828b321b155fffba8277a7409f39034908a15f5192838d94da0a07717ba81",
     "parserFiles": [
       {

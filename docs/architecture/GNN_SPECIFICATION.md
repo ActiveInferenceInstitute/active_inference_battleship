@@ -33,7 +33,7 @@ bun run gate all
 [`models/gnn.pin.json`](../../models/gnn.pin.json) is the canonical upstream pin:
 schema `gnn-importer-pin/v1`, recorded `2026-11-12`, repository
 `ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v6.0.0`, commit
-`574a43ed25670d52e1e6c0a8418ab25cb2f47041`. The pinned revision's own
+`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`. The pinned revision's own
 `gnn.importers` reader validates the pin, the [pointer](../../.github/GNN.md) and
 the specification, and the model suite asserts the pinned commit against the
 compiled artifact. `model:import` resolves that commit in the `GNN_ROOT`

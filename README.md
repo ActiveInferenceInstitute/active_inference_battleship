@@ -92,7 +92,7 @@ bun run model:import
 bun run gate all
 ```
 
-The canonical [`models/gnn.pin.json`](models/gnn.pin.json) uses schema `gnn-importer-pin/v1`, recorded `2026-12-06`, and pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`, commit `574a43ed25670d52e1e6c0a8418ab25cb2f47041`. Import and freshness checks read that pin, not the checkout's working HEAD, and the pinned revision's own `gnn.importers` reader validates the pin, the [pointer](.github/GNN.md) and the specification. Override `GNN_ROOT` and `GNN_PYTHON` to select a separate parser environment. Do not replace its Python or install into the upstream environment just to run this project.
+The canonical [`models/gnn.pin.json`](models/gnn.pin.json) uses schema `gnn-importer-pin/v1`, recorded `2026-12-06`, and pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`, commit `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`. Import and freshness checks read that pin, not the checkout's working HEAD, and the pinned revision's own `gnn.importers` reader validates the pin, the [pointer](.github/GNN.md) and the specification. Override `GNN_ROOT` and `GNN_PYTHON` to select a separate parser environment. Do not replace its Python or install into the upstream environment just to run this project.
 
 The workflow defines `bun run gate all` for pushes to `main` and pull requests in job `model-check`, displayed as `gnn conformance (pinned)`. It uses commit-pinned Bun and uv setup actions and installs dependencies once. The job provisions the pinned upstream checkout and managed Python in runner storage. An unresolved pin, moved tag, or stale compiled model fails the job. See the [GNN CI pointer](.github/GNN.md).
 
