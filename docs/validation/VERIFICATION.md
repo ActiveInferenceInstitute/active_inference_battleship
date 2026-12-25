@@ -85,7 +85,7 @@ specification, upstream revision, and parser-directory source digest. It does no
 substitute the checkout's working HEAD. A stale result is an error. The bridge
 checks that the pinned parser source and importer pin are present before importing.
 [`models/gnn.pin.json`](../../models/gnn.pin.json) uses `gnn-importer-pin/v1` and pins
-`v6.0.0` at `574a43ed25670d52e1e6c0a8418ab25cb2f47041`; the pinned revision's own
+`v6.0.0` at `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`; the pinned revision's own
 `gnn.importers` reader, not a local copy, validates the pin, the
 [pointer](../../.github/GNN.md) and the specification.
 `typecheck` and `lint` run strict TypeScript and the installed Biome binary.

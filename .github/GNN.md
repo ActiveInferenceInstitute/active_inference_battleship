@@ -14,7 +14,7 @@ job does not run. The evidence is the same gate run locally on the exact commit:
 The canonical [`models/gnn.pin.json`](../models/gnn.pin.json) has schema
 `gnn-importer-pin/v1`, recorded `2026-12-06`, and pins
 `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
-(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`).
+(`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`).
 
 ## Reader arm
 
