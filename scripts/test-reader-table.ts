@@ -4,12 +4,11 @@ import { chromium, expect } from "@playwright/test";
 import { chromeTemporary } from "./chrome-temporary";
 import { waitForReader } from "./manuscript-menus";
 import { externalEnvironment } from "./paths";
-
-const { assertTableReadingOrigin, checkAndResetTableScroll, tableReadingOrigin } = await import(
-  process.argv.includes("--legacy-settle")
-    ? "../tests/fixtures/reader-table-before-scroll-drain"
-    : "./reader-table"
-);
+import {
+  assertTableReadingOrigin,
+  checkAndResetTableScroll,
+  tableReadingOrigin,
+} from "./reader-table";
 
 const env = externalEnvironment();
 const output = await mkdtemp(join(env["TMPDIR"] ?? "", "reader-table-"));

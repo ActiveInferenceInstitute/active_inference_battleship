@@ -1,12 +1,14 @@
 import { chromium } from "@playwright/test";
 import { createServer } from "vite";
+import { chromeTemporary } from "./chrome-temporary";
 import { externalEnvironment, projectRoot } from "./paths";
 
 const server = await createServer({
   root: projectRoot,
   server: { host: "127.0.0.1", port: 5192, strictPort: true },
 });
-const browser = await chromium.launch({ channel: "chrome", env: externalEnvironment() });
+const browserTemporary = chromeTemporary(externalEnvironment());
+const browser = await chromium.launch({ channel: "chrome", env: browserTemporary.env });
 try {
   await server.listen();
   const page = await browser.newPage();
@@ -35,5 +37,6 @@ try {
   console.log("Actual Chrome hot update reinitialized the fleet worker without React root errors");
 } finally {
   await browser.close();
+  browserTemporary.remove();
   await server.close();
 }
