@@ -13,8 +13,7 @@ export type SessionResponse =
   { readonly ok: true; readonly session: Session } | { readonly ok: false; readonly error: string };
 
 function requestType(request: unknown): unknown {
-  if (typeof request === "object" && request !== null && "type" in request)
-    return request.type;
+  if (typeof request === "object" && request !== null && "type" in request) return request.type;
   return undefined;
 }
 

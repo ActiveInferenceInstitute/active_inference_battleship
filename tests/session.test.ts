@@ -7,9 +7,9 @@ import {
   importSession,
   suggestedCell,
 } from "../src/core/session";
-import { sessionResponse, type SessionRequest } from "../src/worker/session.worker";
+import { type SessionRequest, sessionResponse } from "../src/worker/session.worker";
 import { model } from "./fixtures";
- 
+
 test("rejects an unknown worker request instead of returning an undefined session", () => {
   const unknownRequest = { type: "unknown" } as unknown as SessionRequest;
   expect(sessionResponse(unknownRequest)).toEqual({

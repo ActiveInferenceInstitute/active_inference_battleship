@@ -10,6 +10,7 @@ import {
   tableReadingOrigin,
 } from "./reader-table";
 
+if (process.argv.length > 2) throw new Error(`Unknown table option: ${process.argv[2]}`);
 const env = externalEnvironment();
 const output = await mkdtemp(join(env["TMPDIR"] ?? "", "reader-table-"));
 const browserTemporary = chromeTemporary(env);
