@@ -4,13 +4,13 @@ import { chromium, expect } from "@playwright/test";
 import { chromeTemporary } from "./chrome-temporary";
 import { waitForReader } from "./manuscript-menus";
 import { externalEnvironment } from "./paths";
+import {
+  assertTableReadingOrigin,
+  checkAndResetTableScroll,
+  tableReadingOrigin,
+} from "./reader-table";
 
-const { assertTableReadingOrigin, checkAndResetTableScroll, tableReadingOrigin } = await import(
-  process.argv.includes("--legacy-settle")
-    ? "../tests/fixtures/reader-table-before-scroll-drain"
-    : "./reader-table"
-);
-
+if (process.argv.length > 2) throw new Error(`Unknown table option: ${process.argv[2]}`);
 const env = externalEnvironment();
 const output = await mkdtemp(join(env["TMPDIR"] ?? "", "reader-table-"));
 const browserTemporary = chromeTemporary(env);

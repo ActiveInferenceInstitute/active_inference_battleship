@@ -7,7 +7,16 @@ import {
   importSession,
   suggestedCell,
 } from "../src/core/session";
+import { type SessionRequest, sessionResponse } from "../src/worker/session.worker";
 import { model } from "./fixtures";
+
+test("rejects an unknown worker request instead of returning an undefined session", () => {
+  const unknownRequest = { type: "unknown" } as unknown as SessionRequest;
+  expect(sessionResponse(unknownRequest)).toEqual({
+    ok: false,
+    error: "Unknown session request type: unknown",
+  });
+});
 
 test("completes real seeded self-play games without repeat or illegal shots", () => {
   for (const seed of [0, 1, 1943, 42, 4294967295]) {

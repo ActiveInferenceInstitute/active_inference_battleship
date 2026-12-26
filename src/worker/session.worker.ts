@@ -12,22 +12,35 @@ export type SessionRequest =
 export type SessionResponse =
   { readonly ok: true; readonly session: Session } | { readonly ok: false; readonly error: string };
 
-self.addEventListener("message", (event: MessageEvent<SessionRequest>) => {
+function requestType(request: unknown): unknown {
+  if (typeof request === "object" && request !== null && "type" in request) return request.type;
+  return undefined;
+}
+
+export function sessionResponse(request: SessionRequest): SessionResponse {
   try {
     let session: Session;
-    switch (event.data.type) {
+    switch (request.type) {
       case "create":
-        session = createSession(event.data.model, event.data.seed, event.data.count);
+        session = createSession(request.model, request.seed, request.count);
         break;
       case "import":
-        session = importSession(event.data.text, event.data.model);
+        session = importSession(request.text, request.model);
         break;
+      default:
+        return {
+          ok: false,
+          error: `Unknown session request type: ${String(requestType(request))}`,
+        };
     }
-    self.postMessage({ ok: true, session } satisfies SessionResponse);
+    return { ok: true, session };
   } catch (cause) {
-    self.postMessage({
-      ok: false,
-      error: cause instanceof Error ? cause.message : String(cause),
-    } satisfies SessionResponse);
+    return { ok: false, error: cause instanceof Error ? cause.message : String(cause) };
   }
-});
+}
+
+if (typeof self !== "undefined" && typeof self.addEventListener === "function") {
+  self.addEventListener("message", (event: MessageEvent<SessionRequest>) => {
+    self.postMessage(sessionResponse(event.data));
+  });
+}

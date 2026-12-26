@@ -23,7 +23,7 @@ The scholarly manuscript retains 21 references with qualified reading scopes, it
 | Independent current reader inspection | A2 and B2 individually opened/read all 593 current images and found no additional appearance blocker. Both rejected the earlier candidate for inventory/continuity evidence; the final independent delta gate closes those exact findings. The final images are byte/size/nanosecond-identical to their review subject. |
 | Final independent delta gate | PASS: 95 inventory subprocesses including 59 rejecting exits, 21 transport checks, 20 installed-consumer subprocesses, and 26 safe archive members. Hidden files/directories, altered or omitted bindings, nested symlinks, and special files reject. |
 | Custody | Final packet: 155 source bindings, 593 captures, 912 inputs; 258 actual template imports and 48 upstream GNN parser files. Final independent before/after comparison found zero drift. All 137 original nongenerated sources are represented. |
-| Dashboard continuity | All 52 original browser bindings and all seven current game assets match the retained 70-case browser matrix. Those browser cases are retained evidence, not a fresh run in this packaging iteration. |
+| Dashboard continuity | All 52 original browser bindings and all seven current game assets match the retained 72-case browser matrix (34 desktop, 8 wide, 30 mobile). Those browser cases are retained evidence, not a fresh run in this packaging iteration. |
 
 The final private core archive has SHA-256 `4a859937d4b46ce453a6ac76fba4cafd6d0b8e316961e0a608f34e080291df0c`. Fresh installed consumers identify actual Node **26.12.1** and Bun **1.4.4**. Bun's Node compatibility version is recorded separately.
 

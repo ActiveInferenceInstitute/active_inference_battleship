@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { chromium } from "@playwright/test";
 import lighthouse from "lighthouse";
 import desktopConfig from "lighthouse/core/config/desktop-config.js";
+import { chromeTemporary } from "./chrome-temporary";
 import { externalEnvironment, projectRoot } from "./paths";
 
 const env = externalEnvironment();
@@ -13,11 +14,12 @@ const evidence = join(
 );
 await mkdir(evidence, { recursive: true });
 const profile = await mkdtemp(join(env["TMPDIR"] ?? "", "lighthouse-chrome-"));
+const browserTemporary = chromeTemporary(env);
 const browser = await chromium.launchPersistentContext(profile, {
   channel: "chrome",
   headless: true,
   args: ["--remote-debugging-port=0"],
-  env,
+  env: browserTemporary.env,
 });
 const results: {
   preset: string;
@@ -57,6 +59,7 @@ try {
   }
 } finally {
   await browser.close();
+  browserTemporary.remove();
 }
 await writeFile(join(evidence, "summary.json"), JSON.stringify(results, null, 2));
 console.log(`Performance evidence: ${evidence}`);

@@ -39,6 +39,27 @@ Playwright, negative controls, manuscript checks and Lighthouse remain separatel
 runnable workflows in [VERIFICATION](validation/VERIFICATION.md), not silently included or
 claimed as passing by `all`.
 
+## Named release checklist
+
+A green `bun run gate all` does not cover manuscript acceptance or browser
+acceptance. Before any publication or release candidate is approved, run the
+named release steps separately against the exact candidate and retain their
+receipts:
+
+1. `bun run gate all` — source, package, full Bun tests with coverage, and the
+   production build.
+2. `bun run test:manuscript` — manuscript acceptance over the real rendered
+   editions (requires `TEMPLATE_ROOT`, `TEMPLATE_PYTHON`, and the render tools).
+3. `bun run test:e2e` — real Chrome browser acceptance over a fresh production
+   build, and the 72-case Playwright inventory (34 desktop, 8 wide, 30 mobile)
+   when acceptance evidence is refreshed.
+4. `bun run manuscript:verify` — edition verification against the rendered
+   output.
+
+The gate registry deliberately keeps these acceptance workflows outside `all`;
+the release is not ready until this checklist is completed and its evidence
+retained.
+
 ## One CI setup phase
 
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) keeps job key

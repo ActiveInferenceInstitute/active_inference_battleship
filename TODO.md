@@ -26,22 +26,11 @@ Current gate measurements belong in the
       Python GNN bridge, or the upstream parser pipeline. The default fast gate
       produces no coverage. Do not quote one coverage number as a whole-repository
       gate (`docs/validation/VERIFICATION.md`).
-- [ ] No `gate` arm runs `bun run test:manuscript`: `all` in
-      [`scripts/run.ts`](scripts/run.ts) is lint, types, docs, `test:full`, and
-      `build`, while `test:full` is `package` plus `bun test tests --coverage` over
-      TypeScript only, so manuscript failures can coexist with a green local and
-      hosted gate. Decide whether manuscript acceptance becomes a
-      gate arm or a named release step before the next publication. Owner: the
-      maintainer who owns `scripts/run.ts` and the release checklist.
-- [ ] `bun scripts/test-reader-table.ts --legacy-settle` exits nonzero, but at
-      the overwide-caption control (`scripts/test-reader-table.ts` line 50): the
-      retained legacy helper predates caption-glyph containment, so it never
-      reaches the settle cycles. It therefore does not reproduce the nonzero
-      offset failure that `docs/publication/MANUSCRIPT.md` describes. Observed
-      on 2026-12-01; the table check itself passes.
-- [ ] `scripts/audit-performance.ts` and `scripts/test-hmr.ts` still pass the
-      project `TMPDIR` to Chrome, so a deep path aborts them at launch.
-      They were not changed or run with the reader-camera fix.
+- [ ] The named release checklist in
+      [`docs/RUN_GUIDE.md`](docs/RUN_GUIDE.md) keeps manuscript acceptance
+      outside the `gate all` composition; check that it stays current before the
+      next publication. Owner: the maintainer who owns `scripts/run.ts` and the
+      release checklist.
 
 ## Environment prerequisites
 
